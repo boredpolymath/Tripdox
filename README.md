@@ -2,6 +2,8 @@
 
 Tripdox keeps the details you might need when a trip goes sideways in one offline workspace. Compare the coverage you’ve recorded, save assistance contacts, and keep receipts, expenses, and claim documents together by trip.
 
+[MIT License](LICENSE) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md)
+
 ## Open Tripdox
 
 [Download Tripdox.html](https://raw.githubusercontent.com/boredpolymath/Tripdox/main/Tripdox.html) and open the saved file in Chrome. No account or local server is required. Choose **New trip** to start your own briefing or **Open the Lisbon example** to explore with fictional data.
@@ -23,5 +25,3 @@ If you used the earlier **TravelShield.html** build, export a backup there and i
 ## Build from source
 
 Run `python3 build.py` from the repository root to regenerate the standalone `Tripdox.html` from `src/`. The build uses Python’s standard library.
-
-See [Contributing](CONTRIBUTING.md) for how to report an issue or propose a change. Tripdox is available under the [MIT License](LICENSE).
