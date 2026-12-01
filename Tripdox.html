@@ -1,0 +1,2557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A private, offline workspace for your trip protection.">
+  <link rel="icon" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEK0lEQVR4nMWWbWxTVRiA3/PR29v2tpd1TscQ2/JDiEEN/jBBf2hMQDbCEl3kByN+zIwvM78wU0KmzIUhC1FjMGhQ4kANEg2GIpPFxJB0k7iR+REJYhYTY1zchnZru9veez7MvWWjq2W7wxHfNP3Rk/M8533Pec8pqrjtfriegeeRhQAQum4ChEBIyJoS/RcBRnZIKQFA5j/S/qYEWRwIhmULPZawU7kWAcE4a1qWZWFsz8LInowxwiCTKcMw4djWihdWhzI54YxfDuqSTikZG8/cGqt6p2N7WNeAczsVAM4ZVQP7P4jf5/laU+nDH42EVCzEHAWUkrFUZsktlcffb4vGoiCzgKYW6QPgb270Dg5ULd9x0eclCkHCLqHrEtE8fXFlvLM9GruZZZIiZ3EjK3KWmZ7o6x+A796Sf43cWN3x1MbqnGEUuF1kQCfpJzvbI9FFfCJDqT1FSMCK0ti8/w6ZCKxcXLmqLayRfa82/T40cuKrb3QtwCfLhOdEJ4Tkh+zzLvjPvwy+cWqk/t0kgBRmVgJeElloWQwVtAO+Bjo4pxMAH9zT9MCq6td2bgmXhxgTCMA0rUL6VUtUTM+kiVOZK+vCCKzc7XcuPXxgF4AFWcP+BewuKUa5onu8ILnTWAXzERJGTkgDI5TvjJJRPEDJNDrLpIjiAysFUgAijmNaHpSQKbooPJ4lBQTj5Hg6tuimy/R0iiqqyCbhbDtcOApEcTIoQXHoAmNlJgFGyMiZy5dGv/x4byRSxTJp6vcBSBwIifAy+LULfjoMxFvSwRhTtLJET88n8TOh4JUzOj0DBFJKxUODmh8YI4oyNDR699ptn5/qwSueZ5EaGIzD+Q//7WCM0cCCRM+3dZtax9MTlOD8bVgsEEL6fd6+Hy7WPrYzZWQRIYqihPVQXUNLV3cXvauJRWtg8AScPwJUndqPSXpf3aZWk3GfVynaiWl7wLkoLwudHbhQv7XNzFnlFWXxI3vWrb5nbf1LXd2n6Yq8Iw4/HgLBAHABfZfJuKp4CotTQuCsiN8Q1rvOnGt4bq+wuIeSYwdba9fcO+l4WkTXwMj3YGUYlzSgz0y3C1/yTfZQ8udocvOGmrc7tktmWVyub3z55Onezw7tXvfgSjD+Fh6d+vyJnv6Z6VcV5NtteDTZvOWR9pZtIpdlEtU+umPwtz8Gut9TFUpVX6L3XF3jLPSZBPmmG76U3N38+IvPPCGsbHo8NXxpLBapIl639Fmua855RVhv2de5IKhtblgfDLCQrgH1JXr7XdJnua6lfe/LMj34bOuBo59+gVQNqNeuu2v67A+OlBIhFNT8Tza/XlGu6yHtocZXGBcu6bPswVRgjEyTBfwqRmgsPeHzKi7pbh99IaTHQ42cCRJUr9u1z0EATq2Icy2XvJPnQQCOY07ofMznn9//R/APHUomCE0OPa8AAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+  <style>
+:root {
+  color-scheme: light;
+  --page: #f3f5f7;
+  --background: #fff;
+  --ink: #152a3f;
+  --subtle: #516378;
+  --border: #d4dce5;
+  --field: #8c9bab;
+  --wash: #edf2f6;
+  --surface: #e5edf5;
+  --link: #214f7e;
+  --accent: #ffb85c;
+  --on-accent: #202b39;
+  --danger: #a12437;
+  --danger-bg: #fff0f1;
+  --warning: #775018;
+  --warning-bg: #fff1d8;
+  --panel: #16293d;
+  --panel-top: #1c3249;
+  --panel-line: #344d65;
+  --panel-ink: #f4f8fd;
+  --panel-subtle: #b9cadb;
+  --panel-bright: #ffce8b;
+  --rail: #112438;
+  --rail-point: #8edbce;
+  --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  font-family: "Avenir Next", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #15181e;
+  --background: #22272f;
+  --ink: #f1ebe2;
+  --subtle: #b9bfc9;
+  --border: #3e4753;
+  --field: #758190;
+  --wash: #2b313a;
+  --surface: #2d3c4a;
+  --link: #b6d9ef;
+  --accent: #f2b871;
+  --danger: #ffbec0;
+  --danger-bg: #492d37;
+  --warning: #ffdea3;
+  --warning-bg: #483522;
+  --panel: #1d2837;
+  --panel-top: #2a394b;
+  --panel-line: #48586a;
+  --panel-ink: #f3ede4;
+  --panel-subtle: #c0c8d3;
+  --panel-bright: #ffd49b;
+  --rail: #101319;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.5; min-height: 100vh; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); letter-spacing: -.064em; font-weight: 700; }
+h2 { font-size: 1.45rem; letter-spacing: -.025em; }
+h3 { font-size: 1.125rem; }
+.meta, small { font-size: .875rem; }
+svg.icon { width: 20px; height: 20px; flex: none; }
+[hidden] { display: none !important; }
+.skip { position: fixed; z-index: 10; top: 10px; left: 10px; padding: 10px 16px; background: var(--background); transform: translateY(-190%); }
+.skip:focus { transform: none; }
+.topbar {
+  width: 188px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 3;
+  background: var(--rail);
+  color: var(--panel-ink);
+}
+.topbar-inner { display: flex; flex-direction: column; height: 100%; padding: 28px 16px 17px; gap: 45px; }
+.brand { min-width: 0; min-height: 43px; width: fit-content; display: flex; align-items: center; gap: 10px; margin-left: 7px; text-decoration: none; color: inherit; font-size: 1.18rem; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
+.brand img { width: 36px; height: 36px; border-radius: 6px; }
+.topbar nav { display: grid; gap: 5px; }
+.topbar nav a { display: flex; align-items: center; gap: 13px; min-height: 48px; padding: 0 13px; color: var(--panel-subtle); font-size: .925rem; font-weight: 600; border: 1px solid transparent; border-radius: 5px; text-decoration: none; }
+.nav-mark { width: 17px; height: 17px; flex: none; border: 1.5px solid currentColor; border-radius: 2px; background: linear-gradient(currentColor,currentColor) center / 9px 1px no-repeat; }
+[data-nav="settings"] .nav-mark { border-radius: 50%; background: radial-gradient(circle,currentColor 2px,transparent 2.5px); }
+.topbar nav a:hover { background: #213950; color: #fff; }
+.topbar nav a[aria-current] { background: #233c54; border-color: #37526c; color: var(--panel-bright); }
+.connection { font-size: .76rem; font-weight: 600; color: var(--panel-subtle); display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--panel-line); padding: 15px 6px 0; margin-top: auto; white-space: nowrap; }
+.connection span { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--rail-point); }
+.shell { max-width: 1470px; min-height: 100vh; margin-left: 188px; padding: 46px clamp(24px, 4.4vw, 74px) 54px; }
+main:focus { outline: 0; }
+.card-head { gap: 12px; }
+.actions, .toolbar { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.button {
+  min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px;
+  border: 1px solid var(--field); border-radius: 5px; color: var(--ink); background: var(--background);
+  text-decoration: none; font-size: .875rem; font-weight: 700; text-align: center;
+}
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button:hover { filter: brightness(.94); }
+.button.danger { color: var(--danger); }
+.button.small { min-height: 44px; padding-inline: 12px; }
+.icon-button { width: 44px; height: 44px; padding: 0; }
+.text-button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border: 0; padding: 0 2px;
+  color: var(--link); background: transparent; font-weight: 700; text-decoration: underline;
+  text-decoration-color: transparent; text-underline-offset: 4px;
+}
+.text-button:hover { text-decoration-color: currentColor; }
+.topbar :focus-visible { outline-color: var(--panel-bright); }
+.board-status, .trip-schedule dt, .trip-schedule dd { font-family: var(--mono); }
+.board-status { width: fit-content; display: inline-block; background: #2b4156; color: #d5e4ef; border-radius: 3px; padding: 4px 7px; font-size: .73rem; line-height: 1.4; font-weight: 650; }
+.board-status.upcoming, .board-status.example { color: #ffdbab; background: #4b392c; }
+.board-status.active { color: #a4f0dc; background: #1c4c4a; }
+.section { margin-top: 30px; }
+.briefing-heading { display: flex; align-items: baseline; gap: 9px 19px; flex-wrap: wrap; margin-bottom: 12px; }
+.briefing-heading p { color: var(--subtle); overflow-wrap: anywhere; }
+.briefing-tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--border); background: var(--background); }
+.briefing-tool { display: flex; align-items: center; gap: 11px; min-height: 82px; padding: 12px 13px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.briefing-tool + .briefing-tool { border-left: 1px solid var(--border); }
+.briefing-tool:hover { background: var(--surface); }
+.briefing-tool > .icon { color: var(--link); }
+.briefing-tool > .icon:last-child { margin-left: auto; width: 16px; }
+.briefing-tool strong, .briefing-tool span { display: block; }
+.briefing-tool strong { font-size: .925rem; }
+.briefing-tool span { color: var(--subtle); font-size: .82rem; line-height: 1.3; }
+.trip-place { display: flex; align-items: center; gap: 7px; }
+.trip-schedule {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 25px;
+  background: var(--panel); color: var(--panel-ink); border: 1px solid var(--panel-line); border-radius: 7px; padding: 18px 23px;
+}
+.trip-schedule dl { display: grid; grid-template-columns: max-content minmax(40px,1fr) max-content; align-items: center; gap: 10px 19px; flex: 1; margin: 0; }
+.trip-schedule dt { color: var(--panel-subtle); font-size: .73rem; text-transform: uppercase; letter-spacing: .09em; }
+.trip-schedule dd { margin: 4px 0 0; color: var(--panel-bright); font-size: .96rem; font-weight: 650; white-space: nowrap; }
+.schedule-track { display: flex; align-items: center; gap: 7px; color: var(--panel-bright); }
+.schedule-track i { flex: 1; height: 1px; border-top: 1px dashed #7891a7; }
+.schedule-track .icon { width: 16px; height: 16px; transform: rotate(36deg); }
+.example-note { margin: 8px 0 0; font-size: .875rem; color: var(--subtle); }
+.stack { display: grid; gap: 12px; min-width: 0; }
+.card, .empty, .table-wrap { background: var(--background); border: 1px solid var(--border); border-radius: 6px; }
+.card { min-width: 0; padding: 21px; overflow-wrap: anywhere; }
+.card-head { align-items: flex-start; }
+.card p + p { margin-top: 5px; }
+.card p, .empty p, .subtle { color: var(--subtle); }
+.empty { padding: 22px; display: grid; align-items: start; grid-template-columns: auto 1fr; gap: 13px; overflow-wrap: anywhere; }
+.empty p { margin-top: 5px; }
+.symbol { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 5px; color: var(--link); background: var(--surface); }
+.tag { display: inline-block; padding: 4px 7px; border-radius: 3px; font-size: .79rem; line-height: 1.35; font-weight: 700; background: var(--wash); color: var(--subtle); }
+.tag.covered, .tag.overlap { background: var(--surface); color: var(--link); }
+.tag.excluded { background: var(--danger-bg); color: var(--danger); }
+.tag.gap { background: var(--warning-bg); color: var(--warning); }
+details summary { cursor: pointer; color: var(--link); font-weight: 700; min-height: 44px; padding-block: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; min-width: 135px; overflow-wrap: anywhere; }
+thead th { background: var(--wash); }
+tbody tr:last-child > * { border: 0; }
+.table-wrap { max-width: 100%; overflow: auto; }
+.checklist { margin: 10px 0; }
+.check-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.check-row label { flex: 1; }
+.check-row input { width: 20px; height: 20px; flex: none; accent-color: var(--link); }
+.check-row:has(:checked) label { color: var(--subtle); text-decoration: line-through; }
+.checklist-form { width: min(100%, 32rem); margin: 16px auto 0; }
+.settings-card { max-width: 810px; }
+.settings-card h2, .settings-card p { margin-bottom: 10px; }
+.settings-card .actions { margin-top: 15px; }
+#review { scroll-margin-top: 22px; }
+label { display: grid; gap: 5px; font-size: .9rem; font-weight: 700; min-width: 0; }
+input, select, textarea { border: 1px solid var(--field); border-radius: 4px; min-height: 44px; padding: 8px 10px; background: var(--background); color: var(--ink); width: 100%; min-width: 0; }
+input[type="checkbox"] { min-height: auto; }
+textarea { resize: vertical; min-height: 70px; }
+select { max-width: 100%; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 15px; }
+.form-grid .wide { grid-column: 1 / -1; }
+dialog { width: min(100% - 28px, 625px); max-height: calc(100dvh - 28px); padding: 22px; border: 1px solid var(--border); border-radius: 7px; background: var(--background); color: var(--ink); box-shadow: 0 8px 30px #111b2d55; overscroll-behavior: contain; }
+dialog::backdrop { background: #0a192db5; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.dialog-actions { margin-top: 17px; justify-content: end; }
+dialog fieldset { min-width: 0; margin: 12px 0; padding: 11px; border: 1px solid var(--border); border-radius: 5px; }
+dialog legend { font-weight: 700; padding-inline: 4px; }
+.error { padding: 9px 12px; margin-top: 12px; background: var(--danger-bg); color: var(--danger); border-radius: 4px; }
+.error:empty, .notice:empty { display: none; }
+.notice { position: fixed; z-index: 5; bottom: calc(80px + env(safe-area-inset-bottom)); right: 14px; max-width: min(380px, calc(100% - 28px)); border-radius: 5px; background: var(--panel); color: var(--panel-ink); padding: 11px 15px; font-weight: 600; pointer-events: none; }
+@media (max-width: 870px) {
+  .topbar { position: sticky; width: auto; top: 0; }
+  .topbar-inner { display: grid; grid-template-columns: 1fr auto; padding: 9px 19px 6px; gap: 5px 12px; align-items: center; }
+  .brand { margin-left: 0; }
+  .topbar nav { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; }
+  .topbar nav a { min-height: 42px; padding-inline: 11px; gap: 7px; }
+  .nav-mark { width: 14px; height: 14px; }
+  .connection { padding: 3px 0; margin: 0; border: 0; }
+  .shell { margin-left: 0; min-height: calc(100vh - 102px); padding: 25px 22px 33px; }
+  #review { scroll-margin-top: 120px; }
+}
+@media (max-width: 560px) {
+  .shell { padding: 21px 14px 27px; }
+  .topbar-inner { padding-inline: 14px; gap: 4px 8px; }
+  .topbar nav { gap: 3px; }
+  .topbar nav a { padding-inline: 10px; font-size: .81rem; }
+  .brand { font-size: 1rem; gap: 7px; }
+  .brand img { width: 30px; height: 30px; }
+  .connection { font-size: .67rem; gap: 5px; }
+  h1 { font-size: clamp(2.08rem, 9vw, 2.9rem); }
+  .section { margin-top: 22px; }
+  .briefing-tools { grid-template-columns: 1fr; }
+  .briefing-tool { min-height: 60px; }
+  .briefing-tool + .briefing-tool { border-top: 1px solid var(--border); border-left: 0; }
+  .trip-schedule { padding: 14px 12px; gap: 10px; }
+  .trip-schedule dl { gap: 7px; }
+  .trip-schedule dd { font-size: .82rem; }
+  .trip-schedule dt { font-size: .69rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .card, .empty, dialog { padding: 16px; }
+}
+
+.route-count { color: var(--subtle); font: .76rem/1.5 var(--mono); white-space: nowrap; }
+.board-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 26px; padding-bottom: 13px; border-bottom: 1px solid var(--border); }
+.button.board-filter {
+  background: transparent; color: var(--subtle); border: 1px solid transparent; padding: 5px 12px; min-height: 40px;
+}
+.button.board-filter:hover { background: var(--wash); }
+.button.board-filter[aria-pressed="true"] { color: var(--ink); background: var(--surface); border-color: var(--field); }
+@media (max-width: 420px) {
+  .topbar nav a { padding-inline: 6px; gap: 5px; }
+  .topbar nav { gap: 3px; }
+  .button.board-filter { padding-inline: 7px; min-height: 44px; font-size: .8rem; }
+}
+
+/* Phone briefing and comparisons */
+.phone-comparison { display: none; }
+.phone-brief { max-width: 680px; }
+.phone-brief-head {
+  border-radius: 10px 10px 0 0;
+  background: var(--panel);
+  color: var(--panel-ink);
+  padding: 25px 23px;
+}
+.phone-brief-head h1 { margin: 10px 0 3px; }
+.phone-brief-head p { color: var(--panel-subtle); overflow-wrap: anywhere; }
+.phone-date-range { display: flex; align-items: center; gap: 8px; margin-top: 15px; color: var(--panel-bright); font: .86rem/1.5 var(--mono); }
+.phone-date-range > .icon { width: 17px; height: 17px; }
+.briefing-overview .briefing-details { width: 100%; border-radius: 0 0 10px 10px; }
+@media (max-width: 650px) {
+  .topbar { padding-top: env(safe-area-inset-top); }
+  main[data-view="phone-briefing"] {
+    min-height: 100dvh;
+    padding-top: max(15px, env(safe-area-inset-top));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  .phone-brief-head { padding: 20px 17px; text-align: center; }
+  .phone-date-range { justify-content: center; }
+  .phone-brief-head h1 { margin-top: 12px; }
+  .desktop-comparison { display: none; }
+  .phone-comparison { display: grid; gap: 7px; }
+  .coverage-fold { border: 1px solid var(--border); border-radius: 6px; background: var(--background); overflow-wrap: anywhere; }
+  .coverage-fold summary {
+    list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto 14px;
+    gap: 6px; align-items: center; min-height: 53px; padding: 9px 10px;
+    color: var(--ink); font-size: .9rem;
+  }
+  .coverage-fold summary::-webkit-details-marker { display: none; }
+  .coverage-fold summary > .icon { width: 14px; }
+  .coverage-fold[open] summary > .icon { transform: rotate(90deg); }
+  .coverage-fold dl { margin: 0; padding: 0 10px; border-top: 1px solid var(--border); }
+  .coverage-fold dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 8px; padding: 10px 0; }
+  .coverage-fold dl > div + div { border-top: 1px solid var(--border); }
+  .coverage-fold dt { font-size: .855rem; font-weight: 700; }
+  .coverage-fold dd { margin: 0; font-size: .84rem; }
+}
+/* Center the displayed information across the itinerary and detail views. */
+.shell { text-align: center; }
+.briefing-heading, .card-head, .toolbar {
+  justify-content: center;
+}
+.card-head { display: grid; justify-items: center; }
+.settings-card .actions, .dialog-actions { justify-content: center; }
+.section-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 16px; }
+.stack > .section-actions { margin-top: 4px; }
+.empty-actions { width: 100%; margin: 0; padding: 12px 14px; border-top: 1px solid var(--border); }
+.empty > .empty-actions { padding: 12px 0 0; }
+.checklist-form-empty { padding-top: 12px; border-top: 1px solid var(--panel-line); }
+.route-actions { margin-top: 0; }
+.board-filters { justify-content: center; }
+.phone-brief { margin-inline: auto; }
+.phone-date-range, .trip-place { justify-content: center; }
+.briefing-tool {
+  display: grid; grid-template-columns: 20px minmax(0,1fr) 20px;
+  align-items: center; justify-items: center; text-align: center;
+}
+.briefing-tool > .icon:last-child { margin-left: 0; }
+.trip-schedule { display: grid; justify-content: stretch; justify-items: center; }
+.trip-schedule dl { width: 100%; grid-template-columns: minmax(0,1fr) minmax(35px,.65fr) minmax(0,1fr); }
+.trip-schedule dd { white-space: normal; }
+.empty { grid-template-columns: minmax(0,1fr); justify-items: center; }
+.empty p { max-width: 55ch; }
+.settings-card { width: 100%; margin-inline: auto; }
+.settings-card > label { justify-items: center; }
+.settings-card > label select { max-width: 25rem; }
+th, td { text-align: center; }
+.check-row { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; }
+.check-row input { justify-self: center; margin: 0; }
+.dialog-head { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; }
+.dialog-head h2 { grid-column: 2; text-align: center; }
+dialog p, .dialog-actions, .error, .notice { text-align: center; }
+@media (max-width: 650px) {
+  .coverage-fold summary {
+    grid-template-columns: 14px minmax(0,1fr) 14px; justify-items: center;
+  }
+  .coverage-fold summary strong { grid-column: 2; }
+  .coverage-fold summary .tag { grid-area: 2 / 2; }
+  .coverage-fold summary > .icon { grid-area: 1 / 3 / 3 / 4; }
+}
+
+/* Dark appearance uses neutral surfaces and reserves navy for trip panels. */
+[data-theme="dark"] .topbar { box-shadow: inset 0 -1px 0 var(--border); }
+[data-theme="dark"] .topbar nav a:hover { background: var(--wash); }
+[data-theme="dark"] .topbar nav a[aria-current],
+[data-theme="dark"] .button.board-filter[aria-pressed="true"] {
+  background: #332b24;
+  border-color: #97764f;
+  color: var(--panel-bright);
+}
+[data-theme="dark"] .phone-brief-head,
+[data-theme="dark"] .trip-schedule {
+  background: linear-gradient(155deg, #26364a, var(--panel) 62%);
+  border: 1px solid var(--panel-line);
+}
+[data-theme="dark"] .tag.covered { background: #233e38; color: #b4ead0; }
+[data-theme="dark"] .tag.overlap { background: #2a3b50; color: #c3dfff; }
+[data-theme="dark"] .tag.unknown { background: var(--wash); color: var(--subtle); }
+[data-theme="dark"] .board-status { background: #303948; color: #dce3ed; }
+[data-theme="dark"] .board-status.upcoming,
+[data-theme="dark"] .board-status.example { background: var(--warning-bg); color: var(--warning); }
+[data-theme="dark"] .board-status.active { background: #233e38; color: #b4ead0; }
+[data-theme="dark"] dialog::backdrop { background: #090c119e; }
+@media (max-width: 870px) {
+  [data-theme="dark"] .topbar { box-shadow: inset 0 -1px 0 var(--border); }
+}
+
+/* App toolbar and sheets */
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --chrome-surface: #f9fafb;
+  --app-toolbar-size: 54px;
+}
+:root[data-theme="dark"] {
+  --chrome-surface: #20252d;
+}
+.topbar { position: sticky; inset: 0 0 auto; width: 100%; padding-top: env(safe-area-inset-top); }
+.topbar-inner { flex-direction: row; align-items: center; justify-content: space-between; height: auto; gap: 12px; padding: 0 clamp(14px, 3.5vw, 52px); }
+.brand { min-height: var(--app-toolbar-size); margin-left: 5px; font-size: 1rem; letter-spacing: -.025em; }
+.brand img { width: 29px; height: 29px; border-radius: 7px; }
+.topbar nav { display: flex; padding: 0; border: 0; gap: 3px; }
+.topbar nav a { border-radius: 7px; gap: 9px; min-height: 38px; padding-inline: 9px; font-size: .855rem; }
+.nav-mark { width: 15px; height: 15px; }
+.connection { padding-top: 12px; }
+.shell {
+  --content-pad: clamp(19px, 3.5vw, 52px);
+  margin-left: 0;
+  min-height: calc(100dvh - var(--app-toolbar-size) - env(safe-area-inset-top));
+  max-width: none;
+  padding: 0 var(--content-pad) 32px;
+}
+.board-filters {
+  width: fit-content; max-width: 100%;
+  margin: 0 auto 19px; padding: 3px; gap: 2px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--wash);
+}
+.button.board-filter { min-height: 33px; padding: 3px 10px; border-radius: 6px; font-size: .8rem; }
+.button.board-filter:hover { background: var(--surface); }
+:root:not([data-theme="dark"]) .button.board-filter[aria-pressed="true"] {
+  background: var(--background); border-color: var(--border); box-shadow: 0 1px 2px #16293d14;
+}
+.button { border-radius: 7px; }
+#review { scroll-margin-top: calc(var(--app-toolbar-size) + 14px + env(safe-area-inset-top)); }
+dialog { padding: 0; border-radius: 12px; }
+.dialog-head {
+  position: sticky; top: 0; z-index: 1;
+  margin: 0; padding: 8px 14px; background: var(--chrome-surface); border-bottom: 1px solid var(--border);
+}
+dialog #editor-form { padding: 17px; }
+.dialog-head .icon-button { border-color: transparent; background: transparent; }
+.dialog-head .icon-button:hover { background: var(--wash); }
+@media (max-width: 870px) {
+  .topbar { width: auto; }
+  .topbar-inner {
+    display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+    gap: 6px; height: auto; padding: 0 14px;
+  }
+  .brand { margin: 0; gap: 7px; min-height: 50px; }
+  .topbar nav { display: flex; flex-wrap: nowrap; border: 0; padding: 0; gap: 3px; }
+  .topbar nav a { min-height: 38px; padding-inline: 7px; gap: 5px; font-size: .8rem; }
+  .topbar .connection { display: none; }
+  .shell { --content-pad: 20px; margin: 0; min-height: calc(100dvh - 50px); }
+  #review { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
+}
+@media (max-width: 650px) {
+  .shell { --content-pad: 14px; }
+  .topbar-inner { padding-inline: 13px; }
+  .brand { font-size: .91rem; }
+  .brand img { width: 26px; height: 26px; }
+  .topbar nav a { min-height: 44px; }
+  .topbar nav .nav-mark { width: 12px; height: 12px; }
+  .button.board-filter { min-height: 44px; padding-inline: 7px; font-size: .75rem; }
+  main[data-view="phone-briefing"] { padding-top: 0; }
+  .phone-brief-head h1 { font-size: clamp(1.62rem, 7vw, 2.4rem); letter-spacing: -.045em; }
+  .phone-brief-head { padding-block: 17px; }
+  .briefing-tool { min-height: 58px; }
+  dialog {
+    width: min(100%, 620px);
+    max-height: calc(100dvh - max(12px, env(safe-area-inset-top)));
+    margin: auto auto 0; inset: auto 0 0;
+    border-bottom: 0; border-radius: 15px 15px 0 0;
+  }
+  dialog #editor-form { padding-bottom: calc(17px + env(safe-area-inset-bottom)); }
+}
+
+.coverage-guidance { max-width: 72ch; margin: 18px auto 0; }
+.coverage-footnote { max-width: 72ch; margin: 12px auto 0; text-align: center; }
+.coverage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.coverage-layout > .coverage-checklist { width: min(100%, 810px); margin-inline: auto; }
+.coverage-checklist .checklist { margin-top: 0; }
+@media (min-width: 1020px) {
+  .coverage-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(248px, 29%, 340px);
+    gap: 12px 20px;
+  }
+  .coverage-comparison th, .coverage-comparison td { min-width: 118px; }
+  .coverage-checklist .checklist-card { padding: 16px; }
+  .coverage-checklist .check-row { gap: 6px; }
+  @supports (grid-template-rows: subgrid) {
+    .coverage-layout > section {
+      grid-row: 1 / span 2;
+      grid-template-rows: subgrid;
+      align-self: stretch;
+    }
+    .coverage-comparison { grid-column: 1; }
+    .coverage-checklist { grid-column: 2; }
+    .coverage-layout > section > * { align-self: start; }
+  }
+}
+
+/* Shared content width, section rhythm, and trip context. */
+.page-content {
+  --page-gap: 21px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--page-gap);
+  width: min(100%, 1120px);
+  min-width: 0;
+  margin-inline: auto;
+}
+.page-narrow { max-width: 680px; }
+.page-content > .section { margin-block: 0; }
+.page-content h2 { font-size: 1.16rem; line-height: 1.3; letter-spacing: -.025em; }
+.page-content .coverage-guidance { margin-top: 0; }
+.trip-schedule { gap: 13px; }
+.trip-schedule .trip-place { font-weight: 700; }
+.trip-schedule dl { max-width: 39rem; }
+.trip-schedule .example-note, .trip-schedule .section-actions { margin-top: 0; }
+.trip-schedule .example-note { color: var(--panel-subtle); }
+.trip-schedule .button { color: var(--panel-ink); background: var(--panel-top); border-color: #6c86a0; }
+.trip-schedule .button:focus-visible { outline-color: var(--panel-bright); }
+.policy-list {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.policy-list > .policy-card {
+  display: grid;
+  justify-items: stretch;
+  gap: 9px;
+  border: 0;
+  border-radius: 0;
+}
+.policy-list > .policy-card + .policy-card { border-top: 1px solid var(--border); }
+.policy-card header p { margin-inline: auto; max-width: 65ch; }
+.policy-card header p { margin-top: 4px; }
+.policy-card .policy-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; }
+.policy-actions > .section-actions { margin: 0; max-width: 100%; }
+.page-narrow .settings-card > h2 { margin-bottom: 11px; }
+@media (max-width: 650px) {
+  .page-content { --page-gap: 17px; }
+  .trip-schedule .schedule-track { min-width: 0; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.shell[data-view="home"] {
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(18px, 4vh, 32px);
+}
+.home-content-empty { margin-block: auto; }
+@media (max-width: 650px) {
+  .shell[data-view="home"] { min-height: calc(100dvh - 50px - env(safe-area-inset-top)); }
+}
+
+.home-filters {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.home-filters .board-filters { margin-bottom: 0; }
+.home-briefing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 355px));
+  justify-content: center;
+  gap: 17px;
+}
+.home-briefing-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+.home-briefing-head {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 19px 16px;
+  border-radius: 10px 10px 0 0;
+}
+.home-briefing-head, .checklist-card {
+  color: var(--panel-ink);
+  background: var(--panel);
+}
+[data-theme="dark"] :is(.home-briefing-head, .checklist-card) {
+  background: linear-gradient(155deg, #26364a, var(--panel) 62%);
+}
+.checklist-card { color-scheme: dark; border-color: var(--panel-line); }
+.checklist-card .check-row input { accent-color: var(--panel-bright); }
+.checklist-card p, .checklist-card .check-row:has(:checked) label { color: var(--panel-subtle); }
+.checklist-card .checklist-form input, .checklist-card .check-row .button {
+  color: var(--panel-ink);
+  background: var(--panel-top);
+  border-color: #6c86a0;
+}
+.checklist-card .checklist-form input::placeholder { color: var(--panel-subtle); opacity: 1; }
+.checklist-card :focus-visible { outline-color: var(--panel-bright); }
+.home-briefing-head h2 { max-width: 100%; font-size: 1.35rem; text-wrap: balance; }
+.home-briefing-head p { max-width: 100%; color: var(--panel-subtle); overflow-wrap: anywhere; }
+.home-briefing-head .trip-place .icon { width: 15px; height: 15px; }
+.home-briefing-head .home-briefing-dates {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--panel-bright);
+  font: .8rem/1.5 var(--mono);
+}
+.home-briefing-dates .icon { width: 15px; height: 15px; }
+.home-briefing-actions { padding: 11px 13px 13px; border-top: 1px solid var(--border); }
+.home-briefing-actions .button { width: 100%; }
+.home-briefing-grid:has(> .home-sample) { grid-template-columns: minmax(0, 500px); }
+.home-sample .home-briefing-head { padding: 23px clamp(16px, 3vw, 30px) 18px; }
+.home-sample .home-briefing-head p { max-width: 37ch; }
+.home-sample img {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 13vw, 145px);
+  object-fit: cover;
+  object-position: center 54%;
+}
+@media (max-width: 650px) {
+  .home-briefing-grid { grid-template-columns: minmax(0, 420px); gap: 12px; }
+}
+@media (max-width: 370px) {
+  .home-sample .home-briefing-actions { flex-direction: column; }
+}
+
+.home-briefing-actions { display: flex; gap: 8px; }
+.home-briefing-actions .button { flex: 1; padding-inline: 8px; }
+.tool-section { gap: 10px; }
+.tool-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.tool-record {
+  display: grid;
+  gap: 11px;
+  justify-items: center;
+  padding: 15px;
+}
+.tool-record + .tool-record { border-top: 1px solid var(--border); }
+.tool-record h3, .claim-package-contents h3, .claim-link-group h3 { font-size: 1rem; }
+.tool-record-content { display: grid; gap: 5px; max-width: 65ch; min-width: 0; }
+.tools-row-actions { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+.tools-row-actions .button { min-height: 44px; }
+.tool-notes { white-space: pre-wrap; }
+.tool-blank, .tool-summary { padding: 14px 16px; }
+.tool-summary { border-bottom: 1px solid var(--border); background: var(--wash); border-radius: 7px 7px 0 0; font-weight: 700; }
+.tool-amount { font-weight: 650; }
+.scenario-terms, .disruption-guide { min-width: 0; }
+.scenario-terms li, .disruption-guide li { margin-bottom: 6px; }
+.scenario-terms ul, .disruption-guide ol { margin: 6px auto 15px; padding-inline: 22px; max-width: 64ch; text-align: start; }
+.disruption-guide + .disruption-guide { border-top: 1px solid var(--border); }
+.disruption-guide summary { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 10px; }
+.disruption-guide summary::-webkit-details-marker { display: none; }
+.disruption-guide summary .icon { width: 15px; height: 15px; }
+.disruption-guide[open] summary .icon { transform: rotate(90deg); }
+.tools-detail-controls .icon { width: 15px; transform: rotate(180deg); }
+.tool-evidence-preview { display: block; max-width: 100%; max-height: 55dvh; margin-inline: auto; object-fit: contain; }
+.claim-package-contents { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.claim-package-contents > div { padding: 15px 12px; }
+.claim-package-contents > div + div { border-left: 1px solid var(--border); }
+.tool-bullets { width: fit-content; max-width: 100%; padding-inline-start: 20px; margin: 8px auto 0; text-align: start; }
+.claim-link-group + .claim-link-group { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.claim-link-group label { display: flex; align-items: center; gap: 8px; min-height: 42px; overflow-wrap: anywhere; }
+.claim-link-group input[type="checkbox"] { flex: none; width: 20px; height: 20px; accent-color: var(--accent); }
+@media (max-width: 650px) {
+  .tools-row-actions .button { min-height: 44px; }
+}
+@media (max-width: 390px) {
+  .claim-package-contents { grid-template-columns: minmax(0,1fr); }
+  .claim-package-contents > div + div { border-left: 0; border-top: 1px solid var(--border); }
+}
+
+.briefing-phase .briefing-tools { grid-template-columns: minmax(0, 1fr); }
+.briefing-phase .briefing-tool + .briefing-tool { border-top: 1px solid var(--border); border-left: 0; }
+.briefing-phase[aria-labelledby="prepare-title"] { gap: 8px; }
+.briefing-phase[aria-labelledby="prepare-title"] .briefing-tool { min-height: 51px; padding: 7px 9px; }
+.guide-action { padding: 0 12px 14px; }
+@media (min-width: 651px) {
+  .briefing-phase .briefing-tools:has(> a:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .briefing-phase .briefing-tool + .briefing-tool { border-top: 0; border-left: 1px solid var(--border); }
+  .briefing-phase[aria-labelledby="prepare-title"] .briefing-tool[href^="#coverage/"] {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}
+
+.home-briefing-card:has(.brief-route[aria-current]) { border-color: var(--field); }
+.coverage-page-links { margin-top: 0; }
+.coverage-jump { display: none; }
+.coverage-review-link { display: none; }
+@media (max-width: 1019px) {
+  .coverage-jump { display: flex; }
+  .coverage-review-link { display: inline-flex; }
+}
+
+.policy-terms-table { table-layout: fixed; }
+.policy-terms-table th, .policy-terms-table td { min-width: 0; padding-inline: 10px; }
+.policy-terms-table thead th:nth-child(1) { width: 21%; }
+.policy-terms-table thead th:nth-child(2) { width: 13%; }
+.policy-terms-table thead th:nth-child(3), .policy-terms-table thead th:nth-child(4) { width: 14%; }
+.policy-term-number { font-variant-numeric: tabular-nums; }
+.policy-money-amount { white-space: nowrap; }
+.policy-money-wide { white-space: normal; }
+.policy-mobile-label { display: none; }
+.policy-term-notes { display: grid; gap: 6px; margin: 0 0 7px; }
+.policy-term-notes dt { color: var(--ink); font-weight: 650; }
+.policy-term-notes dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 800px) {
+  .policy-terms-table, .policy-terms-table > tbody { display: block; }
+  .policy-terms-table thead {
+    position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap;
+  }
+  .policy-terms-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .policy-terms-table tbody tr + tr { border-top: 1px solid var(--border); }
+  .policy-terms-table tbody tr > * { padding: 8px 5px; border: 0; }
+  .policy-terms-table tbody th, .policy-details-cell { grid-column: 1 / -1; }
+  .policy-terms-table tbody th { background: var(--wash); padding: 10px 8px; }
+  .policy-terms-table tbody td.policy-details-cell { padding: 8px 10px 12px; }
+  .policy-mobile-label { display: block; color: var(--subtle); font-size: .75rem; font-weight: 650; margin-bottom: 4px; }
+}
+
+.shell:not([data-view="home"]) { display: flex; flex-direction: column; }
+.shell:not([data-view="home"]):not([data-view="phone-briefing"]) > .page-content { padding-top: 20px; }
+.screen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  width: min(100%, 1120px);
+  margin: auto auto 0;
+  padding-top: 22px;
+}
+.shell:is([data-view="phone-briefing"], [data-view="settings"]) .screen-actions { max-width: 680px; }
+.screen-actions .button {
+  min-width: 96px;
+  background: var(--rail);
+  color: var(--panel-ink);
+  border-color: var(--field);
+}
+.screen-actions .button:hover { color: var(--panel-bright); }
+.phone-brief { width: 100%; padding-top: 16px; }
+@media (max-width: 650px) {
+  .phone-brief { padding-top: max(14px, env(safe-area-inset-top)); }
+}
+
+.brand img.wordmark { width: auto; height: 23px; border-radius: 0; }
+
+section[aria-labelledby="policies-title"] .section-actions { flex-wrap: nowrap; }
+section[aria-labelledby="policies-title"] .section-actions .button { min-width: 0; }
+  </style>
+  <title>Tripdox</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="Tripdox home"><img src="data:image/png;base64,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" width="40" height="40" alt=""><img class="wordmark" src="data:image/png;base64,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" alt="Tripdox"></a>
+      <nav aria-label="Main navigation">
+        <a href="#settings" data-nav="settings"><span class="nav-mark" aria-hidden="true"></span>Settings</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="shell" aria-busy="true"><p class="loading">Opening your workspace…</p></main>
+  <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" class="notice" role="status"></div>
+  <script>
+'use strict';
+
+const categories = [
+  ['cancellation', 'Trip cancellation'], ['interruption', 'Trip interruption'],
+  ['delay', 'Travel delay'], ['medical', 'Emergency medical'],
+  ['evacuation', 'Medical evacuation'], ['baggage-loss', 'Baggage loss'],
+  ['baggage-delay', 'Baggage delay'], ['rental', 'Rental car damage'],
+];
+const policyTypes = [
+  ['travel', 'Travel insurance'], ['card', 'Credit card benefit'],
+  ['health', 'Health insurance'], ['other', 'Other'],
+];
+const statuses = [['unknown', 'Unknown'], ['covered', 'Covered'], ['excluded', 'Excluded']];
+const emptyWorkspace = () => ({ trips: [], appearance: 'light' });
+const schemaVersion = 2;
+let database;
+
+function connect() {
+  if (database) return Promise.resolve(database);
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('travelshield', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('workspace');
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Close other Tripdox tabs and try again.'));
+    request.onsuccess = () => {
+      database = request.result;
+      database.onversionchange = () => {
+        database.close();
+        database = undefined;
+      };
+      resolve(database);
+    };
+  });
+}
+
+async function readWorkspace() {
+  const db = await connect();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('workspace').objectStore('workspace').get('state');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => resolve(normalizeWorkspace(request.result || emptyWorkspace()));
+  });
+}
+
+async function updateWorkspace(change) {
+  const db = await connect();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('workspace', 'readwrite');
+    const store = transaction.objectStore('workspace');
+    const request = store.get('state');
+    let result;
+    let cause;
+    request.onsuccess = () => {
+      try {
+        result = normalizeWorkspace(change(normalizeWorkspace(request.result || emptyWorkspace())));
+        validateWorkspace(result);
+        store.put(result, 'state');
+      } catch (error) {
+        cause = error;
+        transaction.abort();
+      }
+    };
+    transaction.oncomplete = () => resolve(result);
+    transaction.onabort = () => reject(cause || transaction.error || new Error('The local write was interrupted.'));
+  });
+}
+
+const newId = () => crypto.randomUUID();
+const stamp = () => new Date().toISOString();
+const isDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+  && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+const isTimestamp = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value) && Number.isFinite(Date.parse(value));
+const isId = (value) => typeof value === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
+const isText = (value, max = 2000) => typeof value === 'string' && value.length <= max;
+const required = (value, max) => isText(value, max) && value.trim().length > 0;
+const hasOption = (options, key) => options.some(([value]) => value === key);
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const amount = (value) => value === '' || (typeof value === 'string' && /^\d{1,10}(?:\.\d{1,2})?$/.test(value));
+const keySet = (value, keys) => isObject(value) && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+const supportedTheme = (value) => ['system', 'light', 'dark'].includes(value);
+
+function check(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function validateTrip(trip, ids, legacy = false) {
+  function claimId(value, label) {
+    const normalized = typeof value === 'string' ? value.toLowerCase() : '';
+    check(isId(value) && !ids.has(normalized), label + ' has an invalid or duplicate identifier.');
+    ids.add(normalized);
+  }
+  const keys = ['id', 'name', 'destination', 'startDate', 'endDate', 'createdAt', 'updatedAt', 'policies', 'checklist', 'example'];
+  if (!legacy) keys.push('tools');
+  check(keySet(trip, keys)
+    && required(trip.name, 90) && required(trip.destination, 120) && isDate(trip.startDate)
+    && isDate(trip.endDate) && trip.startDate <= trip.endDate && isTimestamp(trip.createdAt) && isTimestamp(trip.updatedAt)
+    && Array.isArray(trip.policies) && Array.isArray(trip.checklist) && typeof trip.example === 'boolean', 'A trip contains invalid fields.');
+  claimId(trip.id, 'A trip');
+
+  for (const policy of trip.policies) {
+    check(keySet(policy, ['id', 'providerName', 'policyName', 'policyType', 'policyNumber', 'effectiveStart', 'effectiveEnd', 'createdAt', 'updatedAt', 'benefits'])
+      && required(policy.providerName, 120) && required(policy.policyName, 120) && hasOption(policyTypes, policy.policyType)
+      && isText(policy.policyNumber, 100) && (policy.effectiveStart === '' || isDate(policy.effectiveStart))
+      && (policy.effectiveEnd === '' || isDate(policy.effectiveEnd))
+      && (!policy.effectiveStart || !policy.effectiveEnd || policy.effectiveStart <= policy.effectiveEnd)
+      && isTimestamp(policy.createdAt) && isTimestamp(policy.updatedAt) && Array.isArray(policy.benefits), 'A policy contains invalid fields.');
+    claimId(policy.id, 'A policy');
+    const seenCategories = new Set();
+    for (const benefit of policy.benefits) {
+      check(keySet(benefit, ['id', 'category', 'coverageStatus', 'limitAmount', 'currency', 'deductibleAmount', 'conditions', 'exclusions', 'requirements', 'sourceReference', 'verificationStatus', 'updatedAt'])
+        && hasOption(categories, benefit.category) && !seenCategories.has(benefit.category)
+        && hasOption(statuses, benefit.coverageStatus) && amount(benefit.limitAmount) && amount(benefit.deductibleAmount)
+        && typeof benefit.currency === 'string' && /^[A-Z]{3}$/.test(benefit.currency)
+        && ['conditions', 'exclusions', 'requirements', 'sourceReference'].every((key) => isText(benefit[key]))
+        && ['user_entered', 'source_verified'].includes(benefit.verificationStatus)
+        && (benefit.verificationStatus !== 'source_verified' || required(benefit.sourceReference, 2000))
+        && isTimestamp(benefit.updatedAt), 'A coverage detail contains invalid fields.');
+      claimId(benefit.id, 'A coverage detail');
+      seenCategories.add(benefit.category);
+    }
+  }
+  for (const item of trip.checklist) {
+    check(keySet(item, ['id', 'text', 'done']) && required(item.text, 220) && typeof item.done === 'boolean', 'A checklist item contains invalid fields.');
+    claimId(item.id, 'A checklist item');
+  }
+  if (!legacy) validateTripTools(trip, claimId);
+}
+
+function validateWorkspace(state) {
+  const ids = new Set();
+  for (const trip of state.trips) validateTrip(trip, ids);
+  checkStorageLimits(state);
+}
+
+async function serialize(workspace) {
+  const backup = structuredClone(normalizeWorkspace(workspace));
+  for (const item of allEvidence(backup)) item.data = encodeEvidence(await checkedEvidenceBytes(item));
+  return JSON.stringify({ schemaVersion, exportedAt: stamp(), ...backup });
+}
+
+async function validateImport(file) {
+  check(file.size <= maxBackupBytes, 'This backup is larger than the supported import size.');
+  let backup;
+  try {
+    backup = JSON.parse(await file.text());
+  } catch {
+    throw new Error('This file could not be read as JSON. Choose a Tripdox or TravelShield backup.');
+  }
+  check(isObject(backup) && [1, schemaVersion].includes(backup.schemaVersion), 'This backup version is unsupported.');
+  check(keySet(backup, ['schemaVersion', 'exportedAt', 'trips', 'appearance']) && isTimestamp(backup.exportedAt)
+    && Array.isArray(backup.trips) && supportedTheme(backup.appearance), 'This backup has missing or invalid workspace fields.');
+  if (backup.schemaVersion === 1) {
+    const ids = new Set();
+    for (const trip of backup.trips) validateTrip(trip, ids, true);
+    backup.trips = normalizeWorkspace(backup).trips;
+  } else {
+    // Validate the container before walking any attachment payloads.
+    for (const trip of backup.trips) {
+      check(isObject(trip) && isObject(trip.tools) && Array.isArray(trip.tools.incidents)
+        && trip.tools.incidents.every((incident) => isObject(incident) && Array.isArray(incident.evidence)), 'The backup contains invalid incident records.');
+    }
+    await hydrateEvidence(backup);
+  }
+  validateWorkspace(backup);
+  return backup;
+}
+
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (!isObject(value)) return value;
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]));
+}
+
+function mergeBackup(workspace, backup) {
+  const byId = new Map(workspace.trips.map((trip) => [trip.id.toLowerCase(), trip]));
+  for (const incoming of backup.trips) {
+    const id = incoming.id.toLowerCase();
+    const current = byId.get(id);
+    if (current) {
+      check(JSON.stringify(canonical(current)) === JSON.stringify(canonical(incoming)),
+        '“' + incoming.name + '” conflicts with an existing trip. Existing records were kept.');
+    } else {
+      byId.set(id, incoming);
+    }
+  }
+  const trips = [...byId.values()];
+  return { trips, appearance: workspace.trips.length ? workspace.appearance : backup.appearance };
+}
+
+function applyTripChange(workspace, tripId, change) {
+  const trip = workspace.trips.find(({ id }) => id === tripId);
+  check(trip, 'This trip was removed in another tab.');
+  change(trip);
+  trip.updatedAt = stamp();
+  return workspace;
+}
+
+const incidentTypes = [
+  ['delay', 'Travel delay'], ['cancellation', 'Cancellation'], ['baggage-loss', 'Lost or delayed baggage'],
+  ['medical', 'Medical incident'], ['other', 'Other'],
+];
+const incidentStatuses = [['open', 'Open'], ['resolved', 'Resolved']];
+const contactMethods = [['phone', 'Phone'], ['email', 'Email'], ['reference', 'Reference or address']];
+const claimStatuses = [
+  ['draft', 'Draft'], ['submitted', 'Submitted'], ['reviewing', 'Under review'], ['approved', 'Approved'],
+  ['partially_approved', 'Partially approved'], ['denied', 'Denied'], ['closed', 'Closed'],
+];
+const scenarioTypes = incidentTypes.filter(([code]) => code !== 'other');
+const evidenceTypes = {
+  'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'application/pdf': '.pdf',
+};
+const evidenceLimit = 20 * 1024 * 1024;
+const attachmentBudget = 40 * 1024 * 1024;
+const workspaceLimit = 5 * 1024 * 1024;
+const maxBackupBytes = workspaceLimit + Math.ceil(attachmentBudget / 3) * 4 + 512 * 1024;
+const freshTripTools = () => ({ budget: [], scenarios: [], contingency: [], contacts: [], incidents: [], claims: [] });
+
+function normalizeWorkspace(state) {
+  return { trips: state.trips.map((trip) => Object.hasOwn(trip, 'tools') ? trip : { ...trip, tools: freshTripTools() }), appearance: state.appearance };
+}
+
+function *allEvidence(state) {
+  for (const trip of state.trips) for (const incident of trip.tools?.incidents || []) yield* incident.evidence;
+}
+
+function estimateWorkspaceSize(state) {
+  const bytes = new Blob([JSON.stringify(state)]).size;
+  return [...allEvidence(state)].reduce((total, entry) => total + entry.size, bytes);
+}
+
+function checkStorageLimits(state) {
+  check(new Blob([JSON.stringify(state)]).size <= workspaceLimit - 1024,
+    'The workspace has reached its text storage limit. Export a backup and remove unused records.');
+  const bytes = [...allEvidence(state)].reduce((sum, entry) => sum + entry.size, 0);
+  check(bytes <= attachmentBudget, 'The workspace has reached its 40 MB attachment limit. Export a backup and remove an attachment before adding more.');
+}
+
+const currencyCode = (value) => typeof value === 'string' && /^[A-Z]{3}$/.test(value);
+const localMoment = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) && isDate(value.slice(0, 10));
+const optionalDate = (value) => value === '' || isDate(value);
+const enteredAmount = (value) => value !== '' && amount(value);
+
+function cents(amount) {
+  const [whole, fraction = ''] = amount.split('.');
+  return BigInt(whole || '0') * 100n + BigInt(fraction.padEnd(2, '0'));
+}
+
+function decimalFromCents(amount) {
+  return (amount / 100n).toString() + '.' + String(amount % 100n).padStart(2, '0');
+}
+
+function scenarioLoss({ atRisk, additional, refunds }) {
+  return cents(atRisk) + cents(additional) - cents(refunds);
+}
+
+function validateTripTools(trip, claimId) {
+  const tools = trip.tools;
+  const groups = ['budget', 'scenarios', 'contingency', 'contacts', 'incidents', 'claims'];
+  check(keySet(tools, groups) && groups.every((name) => Array.isArray(tools[name])), 'A trip has invalid trip tools.');
+  function records(list, label, keys, valid) {
+    for (const item of list) {
+      check(keySet(item, ['id', ...keys]) && valid(item), label + ' contains invalid fields.');
+      claimId(item.id, label);
+    }
+  }
+  records(tools.budget, 'A budget entry', ['label', 'amount', 'currency'], (item) =>
+    required(item.label, 120) && enteredAmount(item.amount) && currencyCode(item.currency));
+  records(tools.scenarios, 'A planning scenario', ['kind', 'amount', 'atRisk', 'additional', 'refunds', 'currency', 'assumptions'], (item) =>
+    hasOption(scenarioTypes, item.kind) && enteredAmount(item.amount) && enteredAmount(item.atRisk)
+      && amount(item.additional) && amount(item.refunds) && currencyCode(item.currency) && isText(item.assumptions)
+      && cents(item.amount) === scenarioLoss(item));
+  records(tools.contingency, 'A contingency plan', ['label', 'steps'], (item) =>
+    required(item.label, 120) && required(item.steps, 2000));
+  records(tools.contacts, 'A contact', ['label', 'method', 'value', 'notes'], (item) =>
+    required(item.label, 120) && hasOption(contactMethods, item.method) && required(item.value, 180) && isText(item.notes));
+  records(tools.incidents, 'An incident', ['title', 'kind', 'when', 'status', 'notes', 'events', 'expenses', 'evidence'], (item) =>
+    required(item.title, 120) && hasOption(incidentTypes, item.kind) && localMoment(item.when)
+      && hasOption(incidentStatuses, item.status) && isText(item.notes)
+      && ['events', 'expenses', 'evidence'].every((key) => Array.isArray(item[key])));
+  for (const incident of tools.incidents) {
+    records(incident.events, 'A timeline event', ['when', 'text'], (item) =>
+      localMoment(item.when) && required(item.text, 2000));
+    records(incident.expenses, 'An incident expense', ['label', 'date', 'amount', 'currency', 'notes'], (item) =>
+      required(item.label, 120) && isDate(item.date) && enteredAmount(item.amount) && currencyCode(item.currency) && isText(item.notes));
+    records(incident.evidence, 'An attachment', ['name', 'type', 'size', 'hash', 'addedAt', 'data'], (item) =>
+      required(item.name, 180) && Object.hasOwn(evidenceTypes, item.type) && Number.isSafeInteger(item.size)
+      && item.size > 0 && item.size <= evidenceLimit && typeof item.hash === 'string' && /^[a-f0-9]{64}$/.test(item.hash)
+      && isTimestamp(item.addedAt) && item.data instanceof Blob && item.data.size === item.size && item.data.type === item.type);
+  }
+  const uniqueReferences = (selected, records) => Array.isArray(selected)
+    && new Set(selected).size === selected.length
+    && selected.every((id) => records.some((item) => item.id === id));
+  records(tools.claims, 'A claim', ['title', 'incidentId', 'policyId', 'status', 'date', 'claimed', 'reimbursed', 'currency', 'notes', 'expenseIds', 'evidenceIds', 'requirements'], (item) => {
+    const incident = tools.incidents.find((record) => record.id === item.incidentId);
+    return required(item.title, 120) && incident && trip.policies.some((policy) => policy.id === item.policyId)
+      && hasOption(claimStatuses, item.status) && optionalDate(item.date) && amount(item.claimed) && amount(item.reimbursed)
+      && currencyCode(item.currency) && isText(item.notes) && Array.isArray(item.requirements)
+      && uniqueReferences(item.expenseIds, incident.expenses) && uniqueReferences(item.evidenceIds, incident.evidence);
+  });
+  for (const claim of tools.claims) {
+    records(claim.requirements, 'A claim requirement', ['text', 'source', 'done'], (item) =>
+      required(item.text, 2000) && isText(item.source) && typeof item.done === 'boolean');
+  }
+}
+
+// File signatures are checked locally before an attachment is saved.
+function evidenceType(bytes) {
+  const starts = (...signature) => signature.every((byte, index) => bytes[index] === byte);
+  if (starts(0xff, 0xd8, 0xff)) return 'image/jpeg';
+  if (starts(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return 'image/png';
+  if (starts(0x52, 0x49, 0x46, 0x46) && [0x57, 0x45, 0x42, 0x50].every((value, index) => bytes[index + 8] === value)) return 'image/webp';
+  if (starts(0x25, 0x50, 0x44, 0x46, 0x2d)) return 'application/pdf';
+  return '';
+}
+
+async function evidenceDigest(bytes) {
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function evidenceFilename(filename, type) {
+  const extension = evidenceTypes[type];
+  const name = filename.replace(/\.[^.]*$/, '').replace(/[\\/:*?"<>|\x00-\x1f\x7f]/g, '-').replace(/^\.+/, '').trim().slice(0, 130);
+  return (name || 'attachment') + extension;
+}
+
+async function createEvidence(file) {
+  check(file?.size > 0, 'Choose a receipt or another evidence file.');
+  check(file.size <= evidenceLimit, 'Each attachment can be up to 20 MB.');
+  const type = evidenceType(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
+  check(type, 'Choose a PDF, JPEG, PNG, or WebP file.');
+  const data = file.slice(0, file.size, type);
+  return { id: newId(), name: evidenceFilename(file.name, type), type, size: data.size,
+    hash: await evidenceDigest(await data.arrayBuffer()), addedAt: stamp(), data };
+}
+
+async function checkedEvidenceBytes(item) {
+  const bytes = new Uint8Array(await item.data.arrayBuffer());
+  check(item.size === bytes.length && item.type === evidenceType(bytes) && item.hash === await evidenceDigest(bytes),
+    'An attachment failed its integrity check: ' + item.name);
+  return bytes;
+}
+
+function encodeEvidence(bytes) {
+  const chunks = [];
+  for (let offset = 0; offset < bytes.length; offset += 16384) {
+    chunks.push(String.fromCharCode(...bytes.subarray(offset, offset + 16384)));
+  }
+  return btoa(chunks.join(''));
+}
+
+async function hydrateEvidence(state) {
+  let total = 0;
+  for (const item of allEvidence(state)) {
+    check(isObject(item) && typeof item.data === 'string' && Number.isSafeInteger(item.size)
+      && item.size > 0 && item.size <= evidenceLimit && item.data.length === 4 * Math.ceil(item.size / 3)
+      && typeof item.type === 'string' && Object.hasOwn(evidenceTypes, item.type), 'A backup attachment has invalid data.');
+    total += item.size;
+    check(total <= attachmentBudget, 'This backup exceeds the 40 MB attachment limit.');
+    let decoded;
+    try {
+      decoded = Uint8Array.from(atob(item.data), (value) => value.charCodeAt(0));
+    } catch {
+      throw new Error('A backup attachment is not valid base64.');
+    }
+    item.data = new Blob([decoded], { type: item.type });
+    await checkedEvidenceBytes(item);
+  }
+}
+
+const zipCrcTable = Uint32Array.from({ length: 256 }, (_, index) => {
+  let crc = index;
+  for (let bit = 0; bit < 8; bit += 1) crc = crc & 1 ? 0xedb88320 ^ (crc >>> 1) : crc >>> 1;
+  return crc >>> 0;
+});
+
+function makeZip(entries) {
+  const encoder = new TextEncoder();
+  const bodies = [];
+  const directory = [];
+  let offset = 0;
+  let directorySize = 0;
+  const now = new Date();
+  const dosDate = ((Math.min(2107, Math.max(1980, now.getFullYear())) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+
+  for (const entry of entries) {
+    const name = encoder.encode(entry.name);
+    const bytes = typeof entry.data === 'string' ? encoder.encode(entry.data) : entry.data;
+    let crc = 0xffffffff;
+    for (const byte of bytes) crc = (crc >>> 8) ^ zipCrcTable[(crc ^ byte) & 255];
+    crc = (crc ^ 0xffffffff) >>> 0;
+
+    const local = new Uint8Array(30);
+    const localView = new DataView(local.buffer);
+    localView.setUint32(0, 0x04034b50, true);
+    localView.setUint16(4, 20, true);
+    localView.setUint16(6, 0x0800, true);
+    localView.setUint16(10, dosTime, true);
+    localView.setUint16(12, dosDate, true);
+    localView.setUint32(14, crc, true);
+    localView.setUint32(18, bytes.length, true);
+    localView.setUint32(22, bytes.length, true);
+    localView.setUint16(26, name.length, true);
+    bodies.push(local, name, bytes);
+
+    const central = new Uint8Array(46);
+    const centralView = new DataView(central.buffer);
+    centralView.setUint32(0, 0x02014b50, true);
+    centralView.setUint16(4, 20, true);
+    central.set(local.subarray(4, 28), 6);
+    centralView.setUint32(42, offset, true);
+    directory.push(central, name);
+    directorySize += central.length + name.length;
+    offset += local.length + name.length + bytes.length;
+  }
+  const end = new Uint8Array(22);
+  const endView = new DataView(end.buffer);
+  endView.setUint32(0, 0x06054b50, true);
+  endView.setUint16(8, entries.length, true);
+  endView.setUint16(10, entries.length, true);
+  endView.setUint32(12, directorySize, true);
+  endView.setUint32(16, offset, true);
+  return new Blob([...bodies, ...directory, end], { type: 'application/zip' });
+}
+
+const tripToolPages = [
+  ['planner', 'Trip Planner', 'calendar', 'Costs, risks, and backup plans'],
+  ['help', 'Disruption Help', 'shield', 'Offline guides and assistance contacts'],
+  ['incidents', 'Incident Log', 'list', 'Timeline, expenses, and receipts'],
+  ['claims', 'Claims', 'case', 'Documents, status, and export'],
+];
+
+function briefingSections(trip) {
+  const id = escape(trip.id);
+  const reviewed = trip.checklist.filter((item) => item.done).length;
+  const tool = (key) => {
+    const [route, label, glyph, description] = tripToolPages.find(([item]) => item === key);
+    return [route + '/' + id, label, glyph, description];
+  };
+  const groups = [
+    ['prepare-title', 'Before you travel', [
+      tool('planner'),
+      ['policies/' + id, 'Policy terms', 'shield', policyCount(trip) + ' saved'],
+      ['coverage/' + id, 'Coverage and checklist', 'compare',
+        trip.checklist.length ? reviewed + ' of ' + trip.checklist.length + ' checklist items done' : 'Gaps, limits, and questions'],
+    ]],
+    ['respond-title', 'During a disruption', [tool('help'), tool('incidents')]],
+    ['recover-title', 'After a disruption', [tool('claims')]],
+  ];
+  return groups.map(([groupId, title, links]) => `<section class="stack briefing-phase" aria-labelledby="${groupId}">
+      <h2 id="${groupId}">${title}</h2>
+      <div class="briefing-tools">${links.map(([route, label, glyph, description]) =>
+        `<a class="briefing-tool" href="#${route}">${icon(glyph)}<div><strong>${label}</strong><span>${escape(description)}</span></div>${icon('chevron')}</a>`).join('')}</div>
+    </section>`).join('');
+}
+
+function toolScreen(trip, route, body) {
+  const title = tripToolPages.find(([key]) => key === route)[1];
+  main.innerHTML = contentPage(title, body, { trip });
+}
+
+function toolButton(label, action, { id, parent, extra = '', style = '', glyph = '' } = {}) {
+  const attributes = (id ? 'data-id="' + escape(id) + '" ' : '')
+    + (parent ? 'data-parent="' + escape(parent) + '" ' : '') + extra;
+  return btn(label, action, style, glyph, attributes);
+}
+
+function toolAdd(label, action, parent) {
+  return toolButton(label, action, { parent, style: 'primary small', glyph: 'plus' });
+}
+
+function toolSection(id, title, body, actions = '', emptyCopy = '') {
+  const isEmpty = !body && emptyCopy;
+  return `<section class="stack tool-section" aria-labelledby="${id}">
+    <h2 id="${id}">${title}</h2>
+    <div class="tool-panel">${isEmpty ? toolsBlank(emptyCopy) + emptyActions(actions) : body}</div>
+    ${actions && !isEmpty ? '<div class="section-actions">' + actions + '</div>' : ''}
+  </section>`;
+}
+
+function recordRow(title, information, actions = '') {
+  return `<article class="tool-record"><div class="tool-record-content">
+    ${title ? '<h3>' + escape(title) + '</h3>' : ''}${information}</div>${actions ? '<div class="tools-row-actions">' + actions + '</div>' : ''}</article>`;
+}
+
+const toolLine = (value) => value ? '<p class="meta subtle">' + escape(value) + '</p>' : '';
+const toolNotes = (value) => value ? '<p class="meta tool-notes">' + escape(value) + '</p>' : '';
+const toolsBlank = (label) => '<p class="tool-blank subtle">' + escape(label) + '</p>';
+const toolEdit = (action, record, parent) => toolButton('Edit', action, { id: record.id, parent, style: 'small' });
+const toolRemove = (action, record, parent) => toolButton('Remove', action, { id: record.id, parent, style: 'small danger' });
+const labelOf = (list, key) => optionLabel(list, key);
+
+function toolMoney(amount, currency) {
+  const minor = typeof amount === 'bigint' ? amount : cents(amount);
+  return currency + ' ' + (minor / 100n).toLocaleString('en-US') + '.' + String(minor % 100n).padStart(2, '0');
+}
+
+function toolTotals(records) {
+  const totals = new Map();
+  for (const entry of records) totals.set(entry.currency, (totals.get(entry.currency) || 0n) + cents(entry.amount));
+  return [...totals].sort(([a], [b]) => a.localeCompare(b)).map(([currency, amount]) => toolMoney(amount, currency)).join(' · ');
+}
+
+const displayDay = (value) => dateFormat.format(new Date(value));
+const displayMoment = (value) => displayDay(value.slice(0, 10)) + ' · ' + value.slice(11);
+
+function renderPlanner(trip) {
+  const { budget, scenarios, contingency } = trip.tools;
+  const budgetRows = budget.map((item) => recordRow(item.label, toolLine(toolMoney(item.amount, item.currency)),
+    toolEdit('budget-editor', item) + toolRemove('budget-remove', item))).join('');
+  const scenarioRows = scenarios.map((item) => recordRow(labelOf(scenarioTypes, item.kind),
+    '<p class="tool-amount">' + escape(toolMoney(item.amount, item.currency)) + ' estimated gross loss</p>'
+      + toolLine('At-risk costs ' + toolMoney(item.atRisk, item.currency)
+        + ' · Additional costs ' + toolMoney(item.additional, item.currency)
+        + ' · Expected refunds ' + toolMoney(item.refunds, item.currency))
+      + toolNotes(item.assumptions) + scenarioPolicyTerms(trip, item),
+    toolEdit('scenario-editor', item) + toolRemove('scenario-remove', item))).join('');
+  const planRows = contingency.map((item) => recordRow(item.label, toolNotes(item.steps),
+    toolEdit('plan-editor', item) + toolRemove('plan-remove', item))).join('');
+  toolScreen(trip, 'planner', `
+    ${toolSection('budget-title', 'Trip budget', (budget.length ? '<p class="tool-summary">Total estimated costs · ' + escape(toolTotals(budget)) + '</p>' : '') + budgetRows,
+      toolAdd('Add cost', 'budget-editor'), 'No prepaid or estimated costs recorded.')}
+    ${toolSection('scenarios-title', 'Planning scenarios', scenarioRows,
+      toolAdd('Add scenario', 'scenario-editor'), 'Estimate what a change or disruption could cost.')}
+    ${toolSection('plan-title', 'Contingency plans', planRows,
+      toolAdd('Add plan', 'plan-editor'), 'Save a backup plan to refer to during the trip.')}`);
+}
+
+function scenarioPolicyTerms(trip, item) {
+  const possible = new Set(item.kind === 'baggage-loss' ? ['baggage-loss', 'baggage-delay'] : [item.kind]);
+  const matches = trip.policies.flatMap((policy) => policy.benefits.filter((benefit) =>
+    possible.has(benefit.category) && benefit.coverageStatus === 'covered')
+    .map((benefit) => {
+      const dateCheck = (policy.effectiveStart && policy.effectiveStart > trip.startDate) || (policy.effectiveEnd && policy.effectiveEnd < trip.endDate);
+      const terms = [benefit.limitAmount && 'Limit ' + coverageMoney(benefit, 'limitAmount'),
+        benefit.deductibleAmount && 'Deductible ' + coverageMoney(benefit, 'deductibleAmount'),
+        dateCheck && 'Check policy dates', benefit.currency !== item.currency && 'Different currency',
+        benefit.verificationStatus === 'user_entered' && 'Unverified'].filter(Boolean).join(' · ');
+      return '<li><strong>' + escape(policy.policyName) + '</strong> · ' + escape(labelOf(categories, benefit.category))
+        + (terms ? '<br>' + escape(terms) : '') + '</li>';
+    }));
+  return '<details class="scenario-terms"><summary>Recorded policy terms</summary>'
+    + (matches.length ? '<ul>' + matches.join('') + '</ul>' : toolsBlank('No relevant covered benefits are recorded for this trip.'))
+    + '<p class="meta subtle">Gross loss is an estimate before insurance, based on your costs and expected refunds. The policy limits are listed separately.</p></details>';
+}
+
+const offlineGuides = [
+  ['delay', ['Ask the transport provider for an update and available alternatives.', 'Save notifications and note the cause and duration if the provider confirms them.', 'Keep itemized receipts and ask your insurer what documents it needs.']],
+  ['cancellation', ['Contact the booking provider about available rebooking and refund options.', 'Save confirmations and document which prepaid costs have already been refunded.', 'Record the event and check the relevant policy requirements.']],
+  ['baggage-loss', ['Report the missing bag to the airline promptly and ask for the report reference.', 'Keep the bag tag, itinerary, and any updates about delivery.', 'Save receipts for necessary replacement purchases and document when the bag arrived.']],
+  ['medical', ['If you need urgent assistance, contact local emergency services.', 'Once you can do so, contact your insurer’s assistance line or ask a companion to help.', 'Keep the provider’s paperwork and itemized invoices for your records.']],
+];
+
+function renderDisruptionHelp(trip) {
+  const contacts = trip.tools.contacts.map((item) => {
+    const phone = item.method === 'phone' && /^\+?[0-9().\-\s]+$/.test(item.value) && /[0-9]/.test(item.value);
+    const target = phone ? '<a href="tel:' + escape(item.value.replace(/[^+0-9]/g, '')) + '">' + escape(item.value) + '</a>' : escape(item.value);
+    return recordRow(item.label, '<p>' + target + '</p>' + toolLine(labelOf(contactMethods, item.method)) + toolNotes(item.notes),
+      toolEdit('contact-editor', item) + toolRemove('contact-remove', item));
+  }).join('');
+  const guides = offlineGuides.map(([kind, steps]) => `<details class="disruption-guide">
+    <summary>${labelOf(incidentTypes, kind)}${icon('chevron')}</summary>
+    <ol>${steps.map((step) => '<li>' + escape(step) + '</li>').join('')}</ol>
+    <div class="guide-action">${toolButton('Log this incident', 'incident-editor', {
+      extra: 'data-kind="' + kind + '"', style: 'small', glyph: 'plus',
+    })}</div></details>`).join('');
+  toolScreen(trip, 'help', `
+    ${toolSection('contacts-title', 'Saved assistance contacts', contacts,
+      toolAdd('Add contact', 'contact-editor'), 'Keep your insurer’s assistance line and other important numbers available offline.')}
+    ${toolSection('disruption-title', 'Offline action guides', guides)}
+    <div class="section-actions"><a class="button" href="#incidents/${escape(trip.id)}">Open Incident Log</a></div>`);
+}
+
+function toolField(label, name, value, attrs, type) {
+  return field(label, name, value || '', attrs, type);
+}
+const labelField = (label, name, value) => toolField(label, name, value, 'required maxlength="120"');
+const moneyField = (label, name, value, mandatory = true) =>
+  toolField(label, name, value, (mandatory ? 'required ' : '') + 'inputmode="decimal" pattern="[0-9]{1,10}([.][0-9]{1,2})?" maxlength="13"');
+const moneyFields = (item, label = 'Amount', mandatory = true) =>
+  moneyField(label, 'amount', item.amount, mandatory) + toolField('Currency code', 'currency', item.currency || 'USD', 'required maxlength="3" pattern="[A-Za-z]{3}"');
+
+function toolCollection(trip, kind, parentId) {
+  if (parentId) {
+    const parentKind = kind === 'requirements' ? 'claims' : 'incidents';
+    const parent = trip.tools[parentKind].find((item) => item.id === parentId);
+    check(parent, 'This record was removed in another window.');
+    return parent[kind];
+  }
+  return trip.tools[kind];
+}
+
+// Every record edit uses the latest workspace in one transaction.
+async function saveToolRecord(trip, kind, parent, record, data) {
+  const id = record?.id || newId();
+  await commit((state) => applyTripChange(state, trip.id, (current) => {
+    const items = toolCollection(current, kind, parent);
+    if (!record) items.push({ id, ...data });
+    else {
+      const index = items.findIndex((item) => item.id === record.id);
+      check(index >= 0, 'This record was removed in another window.');
+      const stored = items[index];
+      for (const key of Object.keys(data)) {
+        check(JSON.stringify(stored[key]) === JSON.stringify(record[key]), 'This record changed in another window. Reopen it before saving.');
+      }
+      items[index] = { ...stored, ...data };
+    }
+  }));
+  return id;
+}
+
+function editToolRecord(trip, kind, label, record, parent, fields, transform, afterSave) {
+  let savedId;
+  openDialog((record ? 'Edit ' : 'Add ') + label, '<div class="form-grid">' + fields + '</div>', async (form) => {
+    const data = transform(values(form));
+    if (data.currency) data.currency = data.currency.toUpperCase();
+    savedId = await saveToolRecord(trip, kind, parent, record, data);
+    return 'Saved.';
+  }, { afterSave: () => afterSave?.(savedId) });
+}
+
+function confirmToolRemoval(trip, kind, label, id, parent) {
+  const linked = ['expenses', 'evidence'].includes(kind);
+  confirm('Remove ' + label + '?', linked
+    ? 'This also removes the item from any claim packages that include it.'
+    : 'Remove this ' + label + ' from the trip?', 'Remove', async () => {
+    await commit((state) => applyTripChange(state, trip.id, (current) => {
+      if (kind === 'incidents') check(!current.tools.claims.some((claim) => claim.incidentId === id),
+        'This incident belongs to a claim. Change or remove that claim first.');
+      const items = toolCollection(current, kind, parent);
+      const index = items.findIndex((entry) => entry.id === id);
+      check(index >= 0, 'This record was already removed.');
+      items.splice(index, 1);
+      if (linked) {
+        const key = kind === 'expenses' ? 'expenseIds' : 'evidenceIds';
+        for (const claim of current.tools.claims.filter((item) => item.incidentId === parent)) {
+          claim[key] = claim[key].filter((item) => item !== id);
+        }
+      }
+    }));
+    return 'Removed.';
+  }, kind === 'incidents' || kind === 'claims' ? () => {
+    location.hash = '#' + kind + '/' + trip.id;
+  } : undefined);
+}
+
+function renderIncidents(trip, id) {
+  const incident = trip.tools.incidents.find((item) => item.id === id);
+  if (incident) {
+    renderIncident(trip, incident);
+    return;
+  }
+  const incidents = [...trip.tools.incidents].sort((a, b) => b.when.localeCompare(a.when));
+  toolScreen(trip, 'incidents', toolSection('incident-list', 'Recorded incidents',
+    incidents.map((item) => recordRow(item.title,
+      toolLine(labelOf(incidentTypes, item.kind) + ' · ' + displayMoment(item.when))
+        + '<div>' + tag(labelOf(incidentStatuses, item.status), item.status === 'resolved' ? 'covered' : 'gap') + '</div>'
+        + toolLine(plural(item.expenses.length, 'expense') + ' · ' + plural(item.evidence.length, 'attachment')),
+      '<a class="button small" href="#incidents/' + escape(trip.id) + '/' + escape(item.id) + '">Open incident</a>')).join(''),
+    toolAdd('Log incident', 'incident-editor'), 'No incidents recorded for this trip.'));
+}
+
+function renderIncident(trip, incident) {
+  const timeline = [...incident.events].sort((a, b) => a.when.localeCompare(b.when)).map((event) =>
+    recordRow(displayMoment(event.when), toolNotes(event.text),
+      toolEdit('event-editor', event, incident.id) + toolRemove('event-remove', event, incident.id))).join('');
+  const expenses = [...incident.expenses].sort((a, b) => a.date.localeCompare(b.date)).map((item) =>
+    recordRow(item.label, toolLine(displayDay(item.date) + ' · ' + toolMoney(item.amount, item.currency)) + toolNotes(item.notes),
+      toolEdit('expense-editor', item, incident.id) + toolRemove('expense-remove', item, incident.id))).join('');
+  const evidence = incident.evidence.map((item) => recordRow(item.name,
+    toolLine(Math.max(1, Math.ceil(item.size / 1024)) + ' KB · ' + displayDay(item.addedAt.slice(0, 10))),
+    (item.type.startsWith('image/') ? toolButton('Preview', 'evidence-preview', { id: item.id, parent: incident.id, style: 'small' }) : '')
+      + toolButton('Download', 'evidence-download', { id: item.id, parent: incident.id, style: 'small' })
+      + toolRemove('evidence-remove', item, incident.id))).join('');
+  toolScreen(trip, 'incidents', `
+    <div class="tools-detail-controls"><a class="text-button" href="#incidents/${escape(trip.id)}">${icon('chevron')} All incidents</a></div>
+    ${toolSection('incident-title', escape(incident.title),
+      recordRow(labelOf(incidentTypes, incident.kind), toolLine(displayMoment(incident.when))
+        + '<div>' + tag(labelOf(incidentStatuses, incident.status), incident.status === 'resolved' ? 'covered' : 'gap') + '</div>'
+        + toolNotes(incident.notes), toolEdit('incident-editor', incident) + toolRemove('incident-remove', incident)))}
+    ${toolSection('timeline-title', 'Incident timeline', timeline,
+      toolAdd('Add event', 'event-editor', incident.id), 'Keep track of carrier updates, report numbers, and resolutions.')}
+    ${toolSection('expenses-title', 'Incident expenses',
+      (incident.expenses.length ? '<p class="tool-summary">Recorded expenses · ' + escape(toolTotals(incident.expenses)) + '</p>' : '') + expenses,
+      toolAdd('Add expense', 'expense-editor', incident.id), 'No expenses recorded.')}
+    ${toolSection('evidence-title', 'Receipts and evidence', evidence,
+      toolAdd('Attach file', 'evidence-editor', incident.id), 'No receipts or evidence attached.')}
+    <div class="section-actions">
+      ${trip.policies.length
+        ? toolButton('Start a claim', 'claim-editor', { extra: 'data-incident="' + escape(incident.id) + '"', style: 'primary' })
+        : '<a class="button" href="#policies/' + escape(trip.id) + '">Add a policy to start a claim</a>'}
+      <a class="button" href="#claims/${escape(trip.id)}">Open Claims</a>
+    </div>`);
+}
+
+function evidenceEditor(trip, incidentId) {
+  openDialog('Attach receipt or evidence', `<label>File
+    <input type="file" name="evidence" accept="image/png,image/jpeg,image/webp,application/pdf" required></label>
+    <p class="meta subtle">PDF, JPEG, PNG, or WebP. Up to 20 MB per file and 40 MB total attachments.</p>`, async (form) => {
+    const evidence = await createEvidence(form.elements.evidence.files[0]);
+    await commit((state) => applyTripChange(state, trip.id, (current) => {
+      toolCollection(current, 'evidence', incidentId).push(evidence);
+    }));
+    return 'Attachment saved.';
+  }, { allowCopy: false, submitLabel: 'Attach file' });
+}
+
+function downloadLocalFile(data, name) {
+  const url = URL.createObjectURL(data);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+async function evidenceAction(action, trip, incidentId, evidenceId) {
+  const item = toolCollection(trip, 'evidence', incidentId).find((entry) => entry.id === evidenceId);
+  check(item, 'This attachment is no longer available.');
+  await checkedEvidenceBytes(item);
+  if (action === 'evidence-preview' && item.type.startsWith('image/')) {
+    const url = URL.createObjectURL(item.data);
+    openDialog(item.name, '<img class="tool-evidence-preview" alt="Attached evidence" src="' + escape(url) + '">', async () => '',
+      { allowCopy: false, submitLabel: 'Done' });
+    dialog.addEventListener('close', () => URL.revokeObjectURL(url), { once: true });
+  } else downloadLocalFile(item.data, evidenceFilename(item.name, item.type));
+}
+
+function renderClaims(trip, id) {
+  const claim = trip.tools.claims.find((item) => item.id === id);
+  if (claim) {
+    renderClaim(trip, claim);
+    return;
+  }
+  const hasSources = trip.tools.incidents.length && trip.policies.length;
+  const missingSources = [!trip.tools.incidents.length && 'an incident', !trip.policies.length && 'a policy'].filter(Boolean).join(' and ');
+  const key = escape(trip.id);
+  const prerequisites = !hasSources ? `
+    ${!trip.tools.incidents.length ? '<a class="button small" href="#incidents/' + key + '">Open Incident Log</a>' : ''}
+    ${!trip.policies.length ? '<a class="button small" href="#policies/' + key + '">Open policies</a>' : ''}
+  ` : toolAdd('Add claim', 'claim-editor');
+  toolScreen(trip, 'claims', toolSection('claims-title', 'Trip claims',
+    trip.tools.claims.map((item) => {
+      const related = trip.tools.incidents.find((record) => record.id === item.incidentId);
+      return recordRow(item.title, toolLine(related?.title) + '<div>' + claimStatusTag(item.status) + '</div>',
+        '<a class="button small" href="#claims/' + key + '/' + escape(item.id) + '">Open claim</a>');
+    }).join(''), prerequisites, hasSources ? 'No claims recorded for this trip.' : 'To start a claim, save ' + missingSources + ' for this trip.'));
+}
+
+function claimStatusTag(status) {
+  const style = status === 'denied' ? 'excluded' : ['approved', 'closed'].includes(status) ? 'covered' : status === 'draft' ? 'unknown' : 'overlap';
+  return tag(labelOf(claimStatuses, status), style);
+}
+
+function renderClaim(trip, claim) {
+  const incident = trip.tools.incidents.find((item) => item.id === claim.incidentId);
+  const policy = trip.policies.find((item) => item.id === claim.policyId);
+  const requirements = claim.requirements.map((item) =>
+    recordRow(item.text, (item.source ? toolLine('Source · ' + item.source) : '') + '<div>' + tag(item.done ? 'Done' : 'To do', item.done ? 'covered' : 'unknown') + '</div>',
+      toolButton(item.done ? 'Reopen' : 'Mark done', 'requirement-toggle', { id: item.id, parent: claim.id, style: 'small' })
+        + toolEdit('requirement-editor', item, claim.id) + toolRemove('requirement-remove', item, claim.id))).join('');
+  const selectedExpenses = incident.expenses.filter((item) => claim.expenseIds.includes(item.id));
+  const selectedEvidence = incident.evidence.filter((item) => claim.evidenceIds.includes(item.id));
+  const key = escape(trip.id);
+  const linked = (rows, content, blank) => rows.length ? '<ul class="tool-bullets">' + rows.map((item) =>
+    '<li>' + escape(content(item)) + '</li>').join('') + '</ul>' : toolsBlank(blank);
+  toolScreen(trip, 'claims', `
+    <div class="tools-detail-controls"><a class="text-button" href="#claims/${key}">${icon('chevron')} All claims</a></div>
+    ${toolSection('claim-title', escape(claim.title),
+      recordRow('', '<div>' + claimStatusTag(claim.status) + '</div>'
+        + '<p class="meta"><a href="#incidents/' + key + '/' + escape(incident.id) + '">' + escape(incident.title) + '</a> · ' + escape(policy.policyName) + '</p>'
+        + toolLine(claim.date ? 'Submitted ' + displayDay(claim.date) : '')
+        + toolLine(claim.claimed ? 'Claimed · ' + toolMoney(claim.claimed, claim.currency) : '')
+        + toolLine(claim.reimbursed ? 'Reimbursed · ' + toolMoney(claim.reimbursed, claim.currency) : '') + toolNotes(claim.notes),
+      toolEdit('claim-editor', claim) + toolRemove('claim-remove', claim)))}
+    ${toolSection('requirements-title', 'Document checklist', requirements,
+      toolAdd('Add requirement', 'requirement-editor', claim.id), 'No document requirements recorded.')}
+    ${toolSection('claim-package-title', 'Claim package',
+      '<div class="claim-package-contents"><div><h3>Selected expenses</h3>'
+        + linked(selectedExpenses, (item) => item.label + ' · ' + toolMoney(item.amount, item.currency), 'No expenses selected.')
+        + '</div><div><h3>Selected files</h3>'
+        + linked(selectedEvidence, (item) => item.name, 'No files selected.')
+        + '</div></div>',
+      toolButton('Edit package selection', 'claim-editor', { id: claim.id, style: 'small' })
+        + toolButton('Download claim ZIP', 'claim-download', { id: claim.id, style: 'primary small' }))}`);
+}
+
+function claimEditor(trip, claim, incidentId) {
+  check(trip.tools.incidents.length && trip.policies.length, 'Save an incident and a policy before starting a claim.');
+  const item = claim || {};
+  let savedId;
+  openDialog(claim ? 'Edit claim' : 'Add claim', `<div class="form-grid">
+    ${labelField('Claim title', 'title', item.title)}
+    ${selectField('Status', 'status', claimStatuses, item.status)}
+    ${selectField('Incident', 'incidentId', trip.tools.incidents.map((entry) => [entry.id, entry.title]), item.incidentId || incidentId)}
+    ${selectField('Policy', 'policyId', trip.policies.map((entry) => [entry.id, entry.policyName]), item.policyId)}
+    ${toolField('Submission date', 'date', item.date, '', 'date')}
+    ${toolField('Currency code', 'currency', item.currency || 'USD', 'required maxlength="3" pattern="[A-Za-z]{3}"')}
+    ${moneyField('Amount claimed', 'claimed', item.claimed, false)}
+    ${moneyField('Amount reimbursed', 'reimbursed', item.reimbursed, false)}
+    ${textarea('Claim notes', 'notes', item.notes)}
+  </div>
+  <fieldset><legend>Include in claim package</legend><div id="claim-links"></div></fieldset>`, async (form) => {
+    const data = values(form);
+    const links = (name) => Array.from(form.querySelectorAll('[name^="' + name + '."]:checked'), (control) => control.value);
+    const { title, status, incidentId, policyId, date, currency, claimed, reimbursed, notes } = data;
+    savedId = await saveToolRecord(trip, 'claims', undefined, claim, {
+      title, status, incidentId, policyId, date, currency: currency.toUpperCase(), claimed, reimbursed, notes,
+      expenseIds: links('expense'), evidenceIds: links('evidence'), ...(claim ? {} : { requirements: [] }),
+    });
+    return 'Claim saved.';
+  }, {
+    onOpen(form) {
+      const selected = new Map();
+      let previous;
+      const links = form.querySelector('#claim-links');
+      const refresh = () => {
+        if (previous) selected.set(previous, [...links.querySelectorAll('input:checked')].map((entry) => entry.value));
+        const id = form.elements.incidentId.value;
+        const incident = trip.tools.incidents.find((entry) => entry.id === id);
+        const checked = selected.get(id) || (claim && id === claim.incidentId ? [...claim.expenseIds, ...claim.evidenceIds] : []);
+        const group = (label, type, records, name) => '<div class="claim-link-group"><h3>' + label + '</h3>'
+          + (records.length ? records.map((record) => '<label><input type="checkbox" name="' + type + '.' + escape(record.id)
+              + '" value="' + escape(record.id) + '"' + (checked.includes(record.id) ? ' checked' : '') + '><span>'
+              + escape(name(record)) + '</span></label>').join('') : toolsBlank('None recorded for this incident.')) + '</div>';
+        links.innerHTML = group('Expenses', 'expense', incident.expenses, (entry) => entry.label + ' · ' + toolMoney(entry.amount, entry.currency))
+          + group('Evidence', 'evidence', incident.evidence, (entry) => entry.name);
+        previous = id;
+      };
+      refresh();
+      form.elements.incidentId.addEventListener('change', refresh);
+    },
+    afterSave() {
+      if (!claim) location.hash = '#claims/' + trip.id + '/' + savedId;
+    },
+  });
+}
+
+async function exportClaim(trip, claim) {
+  const incident = trip.tools.incidents.find((entry) => entry.id === claim.incidentId);
+  const policy = trip.policies.find((entry) => entry.id === claim.policyId);
+  const expenses = incident.expenses.filter((entry) => claim.expenseIds.includes(entry.id));
+  const attachments = [];
+  const files = [];
+  for (const item of incident.evidence.filter((entry) => claim.evidenceIds.includes(entry.id))) {
+    const name = 'evidence/' + String(files.length + 1).padStart(3, '0') + '-' + evidenceFilename(item.name, item.type);
+    files.push({ name, data: await checkedEvidenceBytes(item) });
+    attachments.push({ file: name, originalName: item.name, mimeType: item.type, size: item.size, sha256: item.hash, addedAt: item.addedAt });
+  }
+  const summary = [
+    'Tripdox claim package', '', claim.title,
+    'Trip: ' + trip.name + ' · ' + trip.destination + ' · ' + dates(trip),
+    'Policy: ' + policy.policyName + ' · ' + policy.providerName + (policy.policyNumber ? ' · ' + policy.policyNumber : ''),
+    'Incident: ' + incident.title + ' · ' + displayMoment(incident.when) + ' (local time)',
+    'Status: ' + labelOf(claimStatuses, claim.status),
+    claim.date ? 'Submitted: ' + displayDay(claim.date) : '',
+    claim.claimed ? 'Claimed: ' + toolMoney(claim.claimed, claim.currency) : '',
+    claim.reimbursed ? 'Recorded reimbursement: ' + toolMoney(claim.reimbursed, claim.currency) : '',
+    claim.notes && 'Claim notes: ' + claim.notes, incident.notes && 'Incident notes: ' + incident.notes, '',
+    'Selected expenses: ' + (expenses.length ? toolTotals(expenses) : 'None'),
+    ...expenses.map((item) => item.date + ' · ' + item.label + ' · ' + toolMoney(item.amount, item.currency)),
+    '', 'Document checklist',
+    ...claim.requirements.map((item) => (item.done ? '[x] ' : '[ ] ') + item.text + (item.source ? ' (' + item.source + ')' : '')),
+  ].join('\n');
+  const metadata = { formatVersion: 1, exportedAt: stamp(),
+    trip: { id: trip.id, name: trip.name, destination: trip.destination, startDate: trip.startDate, endDate: trip.endDate },
+    policy: { id: policy.id, name: policy.policyName, provider: policy.providerName, number: policy.policyNumber },
+    incident: { id: incident.id, title: incident.title, kind: incident.kind, when: incident.when, status: incident.status, notes: incident.notes, events: incident.events },
+    claim, expenses, attachments };
+  const archive = makeZip([{ name: 'claim-summary.txt', data: summary }, { name: 'manifest.json', data: JSON.stringify(metadata, null, 2) }, ...files]);
+  downloadLocalFile(archive, 'Tripdox-claim-' + claim.id.slice(0, 8) + '.zip');
+}
+
+function localMomentInput() {
+  const now = new Date();
+  return localDateKey() + 'T' + [now.getHours(), now.getMinutes()].map((value) => String(value).padStart(2, '0')).join(':');
+}
+
+function handleTravelToolAction(button, trip) {
+  const { action, id, parent } = button.dataset;
+  const actions = {
+    'budget': ['budget', 'budget cost'],
+    'scenario': ['scenarios', 'scenario'],
+    'plan': ['contingency', 'backup plan'],
+    'contact': ['contacts', 'assistance contact'],
+    'incident': ['incidents', 'incident'],
+    'event': ['events', 'timeline event'],
+    'expense': ['expenses', 'expense'],
+    'evidence': ['evidence', 'attachment'],
+    'claim': ['claims', 'claim'],
+    'requirement': ['requirements', 'document requirement'],
+  };
+  const [kind, operation] = action.split('-');
+  const definition = actions[kind];
+  if (!definition) return;
+  const [collection, name] = definition;
+  const record = id ? toolCollection(trip, collection, parent).find((item) => item.id === id) : undefined;
+  if (id) check(record, 'This record is no longer available.');
+  if (operation === 'remove') return confirmToolRemoval(trip, collection, name, id, parent);
+  if (operation === 'download') return kind === 'claim' ? exportClaim(trip, record) : evidenceAction(action, trip, parent, id);
+  if (operation === 'preview') return evidenceAction(action, trip, parent, id);
+  if (operation === 'toggle') return saveToolRecord(trip, collection, parent, record, { done: !record.done }).then(rerenderAfterAction);
+  if (operation !== 'editor') return;
+  if (kind === 'claim') return claimEditor(trip, record, button.dataset.incident);
+  if (kind === 'evidence') return evidenceEditor(trip, parent);
+
+  const item = record || {};
+  const editors = {
+    budget: () => labelField('Cost or category', 'label', item.label) + moneyFields(item, 'Estimated cost'),
+    scenario: () => selectField('Scenario', 'kind', scenarioTypes, item.kind)
+      + toolField('Currency code', 'currency', item.currency || 'USD', 'required maxlength="3" pattern="[A-Za-z]{3}"')
+      + moneyField('At-risk trip costs', 'atRisk', item.atRisk)
+      + moneyField('Additional costs', 'additional', item.additional, false)
+      + moneyField('Expected refunds', 'refunds', item.refunds, false)
+      + textarea('Assumptions', 'assumptions', item.assumptions),
+    plan: () => labelField('Plan title', 'label', item.label) + textarea('Steps and backup arrangements', 'steps', item.steps),
+    contact: () => labelField('Contact name or purpose', 'label', item.label)
+      + selectField('Method', 'method', contactMethods, item.method)
+      + toolField('Phone, email, or reference', 'value', item.value, 'required maxlength="180"')
+      + textarea('Notes', 'notes', item.notes),
+    incident: () => labelField('Incident title', 'title', item.title)
+      + selectField('Type', 'kind', incidentTypes, item.kind || button.dataset.kind)
+      + toolField('Local date and time', 'when', item.when || localMomentInput(), 'required', 'datetime-local')
+      + selectField('Status', 'status', incidentStatuses, item.status)
+      + textarea('What happened?', 'notes', item.notes),
+    event: () => toolField('Local date and time', 'when', item.when || localMomentInput(), 'required', 'datetime-local')
+      + textarea('What happened?', 'text', item.text),
+    expense: () => labelField('Expense or category', 'label', item.label)
+      + toolField('Date', 'date', item.date || localDateKey(), 'required', 'date')
+      + moneyFields(item) + textarea('Notes', 'notes', item.notes),
+    requirement: () => textarea('Document or action', 'text', item.text) + textarea('Source or instructions', 'source', item.source),
+  };
+  const transform = (data) => {
+    if (kind === 'scenario') {
+      const total = scenarioLoss(data);
+      check(total >= 0n, 'Expected refunds cannot exceed the combined costs.');
+      const gross = decimalFromCents(total);
+      check(enteredAmount(gross), 'The calculated loss is too large to save.');
+      return { ...data, amount: gross };
+    }
+    if (!record && kind === 'incident') return { ...data, events: [], expenses: [], evidence: [] };
+    if (!record && kind === 'requirement') return { ...data, done: false };
+    return data;
+  };
+  return editToolRecord(trip, collection, name, record, parent, editors[kind](), transform,
+    !record && kind === 'incident' ? (savedId) => { location.hash = '#incidents/' + trip.id + '/' + savedId; } : undefined);
+}
+
+const artwork = 'data:image/png;base64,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';
+
+const main = document.querySelector('main');
+const dialog = document.querySelector('dialog');
+const notice = document.querySelector('#notice');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const refreshChannel = (() => {
+  try { return new BroadcastChannel('travelshield-changes'); }
+  catch { return null; }
+})();
+let workspace = emptyWorkspace();
+let storageError;
+let writing = false;
+let noticeTimer;
+let refreshPending = false;
+let editorTrigger;
+let boardFilter = 'all';
+let selectedTripId;
+let itineraryScroll = 0;
+
+const iconPaths = {
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>',
+  plane: '<path d="m21 3-6 18-4-8-8-4 18-6ZM11 13l5-5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/>',
+  shield: '<path d="M12 22s7-3.4 7-10V5l-7-3-7 3v7c0 6.6 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  case: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 7v14M16 7v14"/>',
+  compare: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 8h3M15 8h3M6 12h3M15 12h3"/>',
+  pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  chevron: '<path d="m9 18 6-6-6-6"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/>',
+  list: '<path d="m3 7 2 2 3-3m-5 9 2 2 3-3M12 8h9m-9 8h9"/>',
+};
+const icon = (name) => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + iconPaths[name] + '</svg>';
+const escape = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+const plural = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
+const optionLabel = (choices, key) => choices.find(([value]) => value === key)?.[1] || '';
+const options = (choices, current) => choices.map(([value, label]) => '<option value="' + escape(value) + '"' + (value === current ? ' selected' : '') + '>' + escape(label) + '</option>').join('');
+const tripWithId = (id) => workspace.trips.find((item) => item.id === id);
+const selectedTrip = () => tripWithId(selectedTripId);
+const currentTrip = () => tripWithId(location.hash.slice(1).split('/')[1]);
+const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const dates = (trip) => dateFormat.formatRange(new Date(trip.startDate), new Date(trip.endDate));
+const btn = (label, action, className = '', iconName = '', attrs = '') =>
+  '<button type="button" class="button ' + className + '" data-action="' + action + '" ' + attrs + '>' + (iconName ? icon(iconName) : '') + escape(label) + '</button>';
+const tag = (label, kind) => '<span class="tag ' + kind + '">' + escape(label) + '</span>';
+const symbol = (name) => '<span class="symbol">' + icon(name) + '</span>';
+function contentPage(title, content, { narrow = false } = {}) {
+  return `<h1 class="visually-hidden" tabindex="-1">${escape(title)}</h1><div class="page-content${narrow ? ' page-narrow' : ''}">${content}</div>`;
+}
+
+function screenNavigation(view, trip, detail) {
+  const context = trip || (view === 'settings' ? selectedTrip() : undefined);
+  const briefing = context ? '#briefing/' + context.id : '#home';
+  const fallback = view === 'briefing' ? '#home'
+    : detail && context && ['coverage', 'incidents', 'claims'].includes(view) ? '#' + view + '/' + context.id
+      : briefing;
+  return `<nav class="screen-actions" aria-label="Screen navigation">
+    ${btn('Back', 'screen-back', '', '', 'data-fallback="' + escape(fallback) + '"')}
+    ${view === 'briefing' || context ? '<a class="button" href="' + escape(view === 'briefing' ? '#home' : briefing) + '">Home</a>' : ''}
+  </nav>`;
+}
+const emptyActions = (actions) => '<div class="section-actions empty-actions">' + actions + '</div>';
+const empty = (name, title, description, action) => '<div class="empty">' + symbol(name) + '<div><h3>' + escape(title) + '</h3><p>' + escape(description) + '</p></div>' + emptyActions(action) + '</div>';
+
+function announce(message) {
+  clearTimeout(noticeTimer);
+  notice.textContent = message;
+  noticeTimer = setTimeout(() => { notice.textContent = ''; }, 5200);
+}
+
+
+function setTheme() {
+  document.documentElement.dataset.theme = workspace.appearance === 'system'
+    ? (systemTheme.matches ? 'dark' : 'light') : workspace.appearance;
+}
+
+function tripSchedule(trip, today) {
+  if (trip.example) return { label: 'Example trip', kind: 'example' };
+  if (trip.endDate < today) return { label: 'Past trip', kind: 'past' };
+  if (trip.startDate <= today) return { label: 'In progress', kind: 'active' };
+  return { label: 'Upcoming', kind: 'upcoming' };
+}
+
+function localDateKey() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
+}
+
+const policyCount = (trip) => trip.policies.length + (trip.policies.length === 1 ? ' policy' : ' policies');
+const boardFilters = [['all', 'All trips'], ['upcoming', 'Upcoming'], ['active', 'In progress'], ['past', 'Past']];
+
+function homeBriefingCard(trip, today) {
+  const id = escape(trip.id);
+  const { label, kind } = tripSchedule(trip, today);
+  return `<article class="home-briefing-card" aria-labelledby="briefing-${id}">
+    <header class="home-briefing-head">
+      <span class="board-status ${kind}">${label}</span>
+      <h2 id="briefing-${id}">${escape(trip.name)}</h2>
+      <p class="trip-place">${icon('pin')}${escape(trip.destination)}</p>
+      <p class="home-briefing-dates">${icon('calendar')}${escape(dates(trip))}</p>
+    </header>
+    <div class="home-briefing-actions">
+      <a class="button primary brief-route" data-id="${id}" href="#briefing/${id}" aria-label="Open trip ${escape(trip.name)}"
+        ${trip.id === selectedTripId ? 'aria-current="true"' : ''}>Open trip</a>
+    </div>
+  </article>`;
+}
+
+function renderTrips() {
+  const today = localDateKey();
+  const tripOrder = { active: 0, upcoming: 1, past: 2, example: 3 };
+  const trips = [...workspace.trips].sort((a, b) => {
+    const state = tripSchedule(a, today).kind;
+    return tripOrder[state] - tripOrder[tripSchedule(b, today).kind]
+      || (state === 'past' ? b.startDate.localeCompare(a.startDate) : a.startDate.localeCompare(b.startDate))
+      || a.name.localeCompare(b.name);
+  });
+  const visible = trips.filter((trip) => boardFilter === 'all' || tripSchedule(trip, today).kind === boardFilter);
+  const hasExample = trips.some((trip) => trip.example);
+  const newTrip = btn('New trip', 'new-trip', 'primary', 'plus');
+  main.innerHTML = `<h1 class="visually-hidden" tabindex="-1">Trip briefings</h1>
+    <div class="page-content home-content${trips.length ? '' : ' home-content-empty'}">
+      ${trips.length ? `<div class="home-filters">
+        <div class="board-filters" role="group" aria-label="Filter trips by status">
+          ${boardFilters.map(([key, label]) => btn(label, 'filter-board', 'board-filter', '', 'data-filter="' + key + '" aria-pressed="' + (boardFilter === key) + '"')).join('')}
+        </div>
+        <span class="route-count" role="status">${plural(visible.length, 'trip')}</span>
+      </div>` : ''}
+      ${visible.length
+        ? '<div class="home-briefing-grid">' + visible.map((trip) => homeBriefingCard(trip, today)).join('') + '</div>'
+        : `<div class="home-briefing-grid">
+          ${trips.length
+            ? '<section class="card"><h2>No trips match this filter</h2><p>Choose another status to see more trips.</p></section>'
+            : `<section class="home-briefing-card home-sample">
+              <div class="home-briefing-head">
+                <h2>Where are you headed?</h2>
+                <p>Add your travel dates, policies, and checklist to a trip briefing.</p>
+                <img src="${artwork}" alt="" width="740" height="340">
+              </div>
+              <div class="home-briefing-actions">${newTrip}${btn('Open the Lisbon example', 'example')}</div>
+            </section>`}
+        </div>`}
+      ${trips.length ? `<div class="section-actions route-actions">
+        ${newTrip}
+        ${!hasExample ? '<button class="text-button" type="button" data-action="example">Open the Lisbon example</button>' : ''}
+      </div>` : ''}
+    </div>`;
+}
+
+function renderTripBriefing(trip) {
+  const { label, kind } = tripSchedule(trip, localDateKey());
+  main.innerHTML = `
+    <div class="phone-brief">
+      <div class="page-content">
+        <div class="briefing-overview">
+          <header class="phone-brief-head">
+            <span class="board-status ${kind}">${label}</span>
+            <h1 id="phone-brief-title" tabindex="-1">${escape(trip.destination)}</h1>
+            <p>${escape(trip.name)}</p>
+            ${trip.example ? '<p class="example-note">Example trip with fictional policy terms.</p>' : ''}
+            <div class="phone-date-range">${icon('calendar')} <span>${escape(dates(trip))}</span></div>
+          </header>
+          ${btn('Edit trip', 'edit-trip', 'primary briefing-details')}
+        </div>
+        ${briefingSections(trip)}
+      </div>
+    </div>`;
+}
+
+function coverageMoney(benefit, key) {
+  const amount = benefit[key];
+  if (!amount) return '';
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: benefit.currency, currencyDisplay: 'code' }).format(Number(amount));
+}
+
+function policyTermsTable(policy) {
+  const headings = ['Benefit', 'Status', 'Limit', 'Deductible', 'Terms and source'];
+  const termValue = (benefit, key) => {
+    const formatted = coverageMoney(benefit, key);
+    if (!formatted) return '<span class="subtle">Not recorded</span>';
+    const [currency, amount] = formatted.split(/\s+/, 2);
+    return escape(currency) + ' <wbr><span class="policy-money-amount' + (amount.length > 11 ? ' policy-money-wide' : '')
+      + '">' + escape(amount) + '</span>';
+  };
+  const cell = (index, content, className = '') => `<td role="cell" class="${className}">
+    <span class="policy-mobile-label" aria-hidden="true">${headings[index]}</span>${content}</td>`;
+  const notes = (benefit) => {
+    const terms = [
+      ['Conditions', benefit.conditions], ['Exclusions', benefit.exclusions],
+      ['Claim requirements', benefit.requirements], ['Source', benefit.sourceReference],
+    ].filter(([, value]) => value);
+    const verification = benefit.verificationStatus === 'source_verified' ? 'Marked source-verified by you' : 'User-entered · unverified';
+    return (terms.length ? '<dl class="policy-term-notes">' + terms.map(([label, value]) =>
+      '<div><dt>' + label + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>' : '')
+      + '<p class="meta subtle">' + verification + '</p>';
+  };
+  return `<div class="table-wrap policy-terms-grid">
+    <table class="policy-terms-table" role="table" aria-label="Coverage terms for ${escape(policy.policyName)}">
+      <thead role="rowgroup"><tr role="row">${headings.map((heading) => '<th scope="col" role="columnheader">' + heading + '</th>').join('')}</tr></thead>
+      <tbody role="rowgroup">${policy.benefits.map((benefit) => `<tr role="row">
+        <th scope="row" role="rowheader">${escape(optionLabel(categories, benefit.category))}</th>
+        ${cell(1, tag(optionLabel(statuses, benefit.coverageStatus), benefit.coverageStatus))}
+        ${cell(2, termValue(benefit, 'limitAmount'), 'policy-term-number')}
+        ${cell(3, termValue(benefit, 'deductibleAmount'), 'policy-term-number')}
+        ${cell(4, notes(benefit), 'policy-details-cell')}
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function renderPolicy(policy, sharedActions) {
+  const effectiveDates = [policy.effectiveStart && ('From ' + dateFormat.format(new Date(policy.effectiveStart))),
+    policy.effectiveEnd && ('Through ' + dateFormat.format(new Date(policy.effectiveEnd)))].filter(Boolean).join(' · ');
+  return `<article class="card policy-card">
+    <header>
+      <h3>${escape(policy.policyName)}</h3>
+      <p class="meta">${escape(policy.providerName)} · ${escape(optionLabel(policyTypes, policy.policyType))}</p>
+      ${policy.policyNumber ? '<p class="meta">Policy number ' + escape(policy.policyNumber) + '</p>' : ''}
+      ${effectiveDates ? '<p class="meta">' + escape(effectiveDates) + '</p>' : ''}
+    </header>
+    ${policy.benefits.length ? policyTermsTable(policy) : '<p class="meta">Coverage details are unknown. Edit this policy to add its terms.</p>'}
+    <div class="policy-actions">
+      ${btn('Edit', 'edit-policy', 'small', '', 'data-id="' + escape(policy.id) + '" aria-label="Edit ' + escape(policy.policyName) + '"')}
+      ${sharedActions ? '<div class="section-actions">' + sharedActions + '</div>' : ''}
+    </div>
+  </article>`;
+}
+
+function policySection(trip, title) {
+  const actions = btn('Add policy', 'new-policy', 'primary small', 'plus')
+    + '<a class="button small" href="#coverage/' + escape(trip.id) + '">Compare coverage</a>';
+  return `<section class="stack section" aria-labelledby="policies-title">
+    <h2 id="policies-title">${title}</h2>
+    ${trip.policies.length
+      ? '<div class="policy-list">' + trip.policies.map((policy, index) =>
+        renderPolicy(policy, index === trip.policies.length - 1 ? actions : '')).join('') + '</div>'
+      : empty('shield', 'No policies yet', 'Keep travel insurance, card benefits, and health coverage for this trip here.', actions)}
+  </section>`;
+}
+
+function comparison(trip) {
+  if (!trip.policies.length) {
+    return empty('compare', 'No coverage to compare yet', 'Review coverage categories and spot possible gaps once you have saved a policy.',
+      btn('Add policy', 'new-policy', 'primary small', 'plus'));
+  }
+  const rows = categories.map(([category, label]) => {
+    const policies = trip.policies.map((policy) => {
+      const benefit = policy.benefits.find((item) => item.category === category);
+      const mismatchedDates = (policy.effectiveStart && policy.effectiveStart > trip.startDate)
+        || (policy.effectiveEnd && policy.effectiveEnd < trip.endDate);
+      return { policyName: policy.policyName, benefit, mismatchedDates };
+    });
+    const sources = policies.filter(({ benefit, mismatchedDates }) => benefit?.coverageStatus === 'covered' && !mismatchedDates).length;
+    const finding = sources === 0 ? tag('Potential gap', 'gap') : sources > 1 ? tag('Overlap', 'overlap') : tag('One source', 'unknown');
+    return { label, policies, finding };
+  });
+  const policyTerms = ({ benefit, mismatchedDates }) => {
+    const status = benefit?.coverageStatus || 'unknown';
+    const limit = benefit ? coverageMoney(benefit, 'limitAmount') : '';
+    return tag(optionLabel(statuses, status), status)
+      + (limit ? '<div>' + escape(limit) + '</div>' : '')
+      + (benefit?.verificationStatus === 'user_entered' ? '<div class="meta subtle">Unverified</div>' : '')
+      + (mismatchedDates ? '<div class="meta subtle">Check policy dates</div>' : '');
+  };
+  return `<div class="stack">
+    <div class="table-wrap desktop-comparison" tabindex="0" role="region" aria-label="Coverage comparison table"><table>
+      <thead><tr><th scope="col">Coverage category</th>${trip.policies.map((policy) => '<th scope="col">' + escape(policy.policyName) + '</th>').join('')}<th scope="col">Review</th></tr></thead>
+      <tbody>${rows.map(({ label, policies, finding }) =>
+        '<tr><th scope="row">' + escape(label) + '</th>'
+        + policies.map((policy) => '<td>' + policyTerms(policy) + '</td>').join('')
+        + '<td>' + finding + '</td></tr>').join('')}</tbody>
+    </table></div>
+    <div class="phone-comparison">${rows.map(({ label, policies, finding }) => `
+      <details class="coverage-fold">
+        <summary><strong>${escape(label)}</strong>${finding}${icon('chevron')}</summary>
+        <dl>${policies.map((policy) => '<div><dt>' + escape(policy.policyName) + '</dt><dd>' + policyTerms(policy) + '</dd></div>').join('')}</dl>
+      </details>`).join('')}</div>
+  </div>`;
+}
+
+function checklist(trip) {
+  return `<section class="stack coverage-checklist" id="review" aria-labelledby="review-title">
+    <h2 id="review-title" tabindex="-1">Coverage review checklist</h2>
+    <div class="card checklist-card">
+      ${trip.checklist.length ? '<div class="checklist">' + trip.checklist.map((item) => `<div class="check-row">
+        <input type="checkbox" id="check-${escape(item.id)}" data-item="${escape(item.id)}" ${item.done ? 'checked' : ''}>
+        <label for="check-${escape(item.id)}">${escape(item.text)}</label>
+        ${btn('', 'remove-item', 'icon-button', 'trash', 'data-id="' + escape(item.id) + '" aria-label="Remove ' + escape(item.text) + '"')}
+      </div>`).join('') + '</div>' : '<p class="subtle">Save any policy questions you want to confirm before departure.</p>'}
+      <form class="checklist-form${trip.checklist.length ? '' : ' checklist-form-empty'}" id="checklist-form">
+        <label>Review item<input name="item" maxlength="220" required placeholder="Confirm delay rules"></label>
+        <div class="section-actions"><button class="button primary" type="submit">${icon('plus')}Add item</button></div>
+      </form>
+      <div class="error" role="alert" id="checklist-error"></div>
+    </div>
+  </section>`;
+}
+
+function renderCoverage(trip) {
+  const id = escape(trip.id);
+  main.innerHTML = contentPage('Trip coverage', `
+    <div class="section-actions coverage-page-links coverage-jump">
+      <a class="button small coverage-review-link" href="#coverage/${id}/review">Jump to checklist</a>
+    </div>
+    ${trip.policies.length ? '<p class="subtle coverage-guidance">Unknown means details are missing or unconfirmed. Overlapping limits are shown separately. Check how the policies coordinate benefits.</p>' : ''}
+    <div class="section coverage-layout">
+      <section class="stack coverage-comparison" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Policy comparison</h2>
+        ${comparison(trip)}
+      </section>
+      ${checklist(trip)}
+    </div>
+    <div class="section-actions coverage-policy-action">
+      <a class="button small" href="#policies/${id}">View trip policies</a>
+    </div>
+    ${trip.policies.length ? '<p class="meta subtle coverage-footnote">Compare date ranges and policy terms with your providers before relying on a benefit.</p>' : ''}`, { trip });
+}
+
+function renderDecoder(trip) {
+  main.innerHTML = contentPage('Policy terms', policySection(trip, 'Policies'));
+}
+
+function renderSettings() {
+  main.innerHTML = contentPage('Settings', `
+      <section class="card settings-card"><h2>Appearance</h2><label>Theme
+        <select id="appearance">${options([['system', 'Follow this device'], ['light', 'Light'], ['dark', 'Dark']], workspace.appearance)}</select>
+      </label></section>
+      <section class="card settings-card"><h2>Stored on this device</h2>
+        <p>Your trips and insurance details are saved in this browser profile. Export a backup before moving the file, changing browsers, or clearing browser data.</p>
+        <p id="storage-estimate" class="meta">Calculating saved data size…</p>
+        <div class="actions">${btn('Export backup', 'export', 'primary')}${btn('Import backup', 'import')}</div>
+        <input type="file" accept=".json,application/json" id="import-input" hidden>
+      </section>
+      <section class="card settings-card"><h2>Delete data</h2><p>Remove all trips, policies, incident files, claim records, and preferences from this browser.</p>
+        ${btn('Delete all data', 'delete-all', 'danger')}</section>
+    `, { narrow: true, trip: selectedTrip() });
+  const bytes = estimateWorkspaceSize(workspace);
+  document.querySelector('#storage-estimate').textContent =
+    'Saved workspace size: approximately ' + Math.max(1, Math.ceil(bytes / 1024)) + ' KB.';
+}
+
+function render() {
+  const [route, id, detail] = location.hash.slice(1).split('/');
+  const view = route === 'trip' ? 'briefing' : route;
+  const tripPage = ['briefing', 'coverage', 'policies'].includes(view) || tripToolPages.some(([key]) => key === view);
+  const trip = tripPage ? (id ? tripWithId(id) : selectedTrip()) : undefined;
+  const settingsTrip = view === 'settings' && id ? tripWithId(id) : undefined;
+  const selection = trip || settingsTrip;
+  if (selection) selectedTripId = selection.id;
+  else if (!selectedTrip()) selectedTripId = undefined;
+  const activeView = (trip || view === 'settings') ? view : 'home';
+  const settingsLink = document.querySelector('[data-nav="settings"]');
+  settingsLink.setAttribute('href', selectedTripId ? '#settings/' + selectedTripId : '#settings');
+  if (activeView === 'settings') settingsLink.setAttribute('aria-current', 'page');
+  else settingsLink.removeAttribute('aria-current');
+
+  const brand = document.querySelector('.brand');
+  if (activeView === 'home') brand.setAttribute('aria-current', 'page');
+  else brand.removeAttribute('aria-current');
+
+  main.setAttribute('aria-busy', 'false');
+  setTheme();
+  if (storageError) {
+    main.dataset.view = 'storage-error';
+    main.innerHTML = contentPage('Workspace unavailable',
+      '<p class="subtle">Open this file in a regular Chrome window with browser storage enabled, then try again.</p>'
+      + '<div class="section-actions">' + btn('Retry opening workspace', 'retry-read', 'primary') + '</div>',
+      { narrow: true });
+    if (activeView !== 'home') main.insertAdjacentHTML('beforeend', screenNavigation(activeView, trip, detail));
+    return;
+  }
+  if (tripPage && !trip) history.replaceState(history.state, '', '#home');
+  else if (trip && (!id || route !== view)) history.replaceState(history.state, '', '#' + view + '/' + trip.id + (detail ? '/' + detail : ''));
+  main.dataset.view = activeView === 'briefing' ? 'phone-briefing' : activeView;
+  if (activeView === 'briefing') renderTripBriefing(trip);
+  else if (activeView === 'coverage') renderCoverage(trip);
+  else if (activeView === 'policies') renderDecoder(trip);
+  else if (activeView === 'settings') renderSettings();
+  else if (activeView === 'planner') renderPlanner(trip);
+  else if (activeView === 'help') renderDisruptionHelp(trip);
+  else if (activeView === 'incidents') renderIncidents(trip, detail);
+  else if (activeView === 'claims') renderClaims(trip, detail);
+  else renderTrips();
+
+  if (activeView !== 'home') main.insertAdjacentHTML('beforeend', screenNavigation(activeView, trip, detail));
+
+}
+
+function field(label, name, value = '', attrs = '', type = 'text', width = '') {
+  return '<label class="' + width + '">' + label + '<input type="' + type + '" name="' + name + '" value="' + escape(value) + '" ' + attrs + '></label>';
+}
+const selectField = (label, name, choices, value) => '<label>' + label + '<select name="' + name + '">' + options(choices, value) + '</select></label>';
+const textarea = (label, name, value = '') => '<label class="wide">' + label + '<textarea name="' + name + '" maxlength="2000">' + escape(value) + '</textarea></label>';
+const values = (form) => Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+
+function openDialog(title, contents, onSubmit, { submitLabel = 'Save', onOpen, allowCopy = true, afterSave } = {}) {
+  if (!dialog.open) editorTrigger = document.activeElement;
+  dialog.innerHTML = `
+    <div class="dialog-head"><h2 id="dialog-title">${escape(title)}</h2>
+      ${btn('', 'cancel-dialog', 'icon-button', 'close', 'aria-label="Close dialog"')}</div>
+    <form id="editor-form">${contents}
+      <div class="error" id="editor-error" role="alert"></div>
+      <div class="actions dialog-actions">
+        ${allowCopy ? '<button class="button" id="copy-draft" type="button" hidden>Copy draft</button>' : ''}
+        ${btn('Cancel', 'cancel-dialog')}
+        <button class="button ${submitLabel.startsWith('Delete') ? 'danger' : 'primary'}" id="editor-submit" type="submit">${escape(submitLabel)}</button>
+      </div>
+    </form>`;
+  const form = dialog.querySelector('form');
+  const errorMessage = dialog.querySelector('#editor-error');
+  const submit = dialog.querySelector('#editor-submit');
+  const copy = dialog.querySelector('#copy-draft');
+  if (copy) {
+    copy.style.display = 'none';
+    copy.addEventListener('click', async () => {
+      const draft = values(form);
+      const benefits = [...form.querySelectorAll('[data-benefit]')].map((row) => Object.fromEntries(
+        [...row.querySelectorAll('[name]')].map((control) => [control.name.split('.').at(-1), control.value.trim()]),
+      ));
+      for (const key of Object.keys(draft)) if (key.startsWith('benefit.')) delete draft[key];
+      const text = JSON.stringify(benefits.length ? { ...draft, benefits } : draft, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+        errorMessage.textContent = 'Draft copied. You can still retry saving.';
+      } catch {
+        let manual = form.querySelector('#manual-copy');
+        if (!manual) {
+          form.insertAdjacentHTML('beforeend', '<label>Draft for manual copy<textarea readonly id="manual-copy"></textarea></label>');
+          manual = form.querySelector('#manual-copy');
+        }
+        manual.value = text;
+        manual.select();
+      }
+    });
+  }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (writing) return;
+    writing = true;
+    submit.disabled = true;
+    errorMessage.textContent = '';
+    try {
+      const message = await onSubmit(form);
+      closeDialog();
+      afterSave?.();
+      rerenderAfterAction();
+      if (message) announce(message);
+    } catch (error) {
+      errorMessage.textContent = errorText(error);
+      if (copy) {
+        copy.hidden = false;
+        copy.style.removeProperty('display');
+      }
+    } finally {
+      writing = false;
+      submit.disabled = false;
+    }
+  });
+  onOpen?.(form);
+  if (!dialog.open) dialog.showModal();
+  (form.querySelector('input:not([type="hidden"]), select, textarea') || form.querySelector('[data-action="cancel-dialog"]'))?.focus();
+}
+
+function closeDialog() {
+  dialog.close();
+}
+
+function rerenderAfterAction() {
+  const trigger = editorTrigger;
+  if (trigger?.isConnected && !dialog.open) trigger.focus();
+  const anchor = document.activeElement;
+  const action = anchor?.dataset.action;
+  const id = anchor?.dataset.id;
+  const selector = anchor?.id ? '#' + CSS.escape(anchor.id) : '';
+  render();
+  const replacement = selector ? document.querySelector(selector) : action && [...main.querySelectorAll('[data-action]')].find(
+    (control) => control.dataset.action === action && control.dataset.id === id,
+  );
+  if (replacement) replacement.focus();
+  else if (anchor !== document.body && !anchor?.isConnected) main.focus();
+}
+
+function errorText(error) {
+  if (['QuotaExceededError', 'UnknownError', 'AbortError', 'InvalidStateError', 'NotAllowedError', 'SecurityError'].includes(error?.name)) {
+    return 'Browser storage could not finish this change. Free up space or allow local storage, then try again.';
+  }
+  return error?.message || 'The change could not be saved. Try again.';
+}
+
+async function commit(change) {
+  workspace = await updateWorkspace(change);
+  refreshChannel?.postMessage('changed');
+}
+
+function tripEditor(trip) {
+  const id = trip?.id || newId();
+  openDialog(trip ? 'Edit trip' : 'New trip', `
+    <div class="form-grid">
+      ${field('Trip name', 'name', trip?.name, 'required maxlength="90"', 'text', 'wide')}
+      ${field('Destination', 'destination', trip?.destination, 'required maxlength="120"', 'text', 'wide')}
+      ${field('Start date', 'startDate', trip?.startDate, 'required', 'date')}
+      ${field('End date', 'endDate', trip?.endDate, 'required', 'date')}
+    </div>
+    ${trip ? '<div class="section">' + btn('Delete trip', 'delete-trip', 'danger small', 'trash') + '</div>' : ''}`, async (form) => {
+    const { name, destination, startDate, endDate } = values(form);
+    if (!name || !destination) throw new Error('Enter a trip name and destination.');
+    if (!isDate(startDate) || !isDate(endDate) || endDate < startDate) throw new Error('The end date must be on or after the start date.');
+    await commit((state) => {
+      if (trip) return applyTripChange(state, id, (record) => {
+        if (record.updatedAt !== trip.updatedAt) throw new Error('This trip changed in another tab. Copy your draft, then reopen the editor.');
+        Object.assign(record, { name, destination, startDate, endDate });
+      });
+      const now = stamp();
+      state.trips.push({ id, name, destination, startDate, endDate, createdAt: now, updatedAt: now, policies: [], checklist: [], example: false });
+      return state;
+    });
+    return trip ? 'Trip updated.' : 'Trip created.';
+  }, { submitLabel: trip ? 'Save trip' : 'Create trip', afterSave: () => { boardFilter = 'all'; location.hash = '#briefing/' + id; } });
+}
+
+function benefitFields(benefit = {}) {
+  const id = benefit.id || newId();
+  const key = 'benefit.' + id + '.';
+  const moneyRules = 'inputmode="decimal" pattern="[0-9]{1,10}([.][0-9]{1,2})?" maxlength="13"';
+  return `<fieldset data-benefit="${id}"><legend>Coverage detail</legend><div class="form-grid">
+    ${selectField('Category', key + 'category', categories, benefit.category)}
+    ${selectField('Coverage status', key + 'coverageStatus', statuses, benefit.coverageStatus)}
+    ${field('Limit amount', key + 'limitAmount', benefit.limitAmount, moneyRules)}
+    ${field('Deductible amount', key + 'deductibleAmount', benefit.deductibleAmount, moneyRules)}
+    ${field('Currency code', key + 'currency', benefit.currency || 'USD', 'required maxlength="3" pattern="[A-Za-z]{3}"')}
+    ${selectField('Verification', key + 'verificationStatus', [['user_entered', 'User-entered'], ['source_verified', 'Checked against source']], benefit.verificationStatus)}
+    ${textarea('Conditions', key + 'conditions', benefit.conditions)}
+    ${textarea('Exclusions', key + 'exclusions', benefit.exclusions)}
+    ${textarea('Claim requirements', key + 'requirements', benefit.requirements)}
+    ${textarea('Source reference', key + 'sourceReference', benefit.sourceReference)}
+  </div><div class="section">${btn('Remove coverage detail', 'remove-benefit', 'small')}</div></fieldset>`;
+}
+
+function policyEditor(trip, policy) {
+  const id = policy?.id || newId();
+  openDialog(policy ? 'Edit policy' : 'Add policy', `
+    <div class="form-grid">
+      ${field('Provider', 'providerName', policy?.providerName, 'required maxlength="120"')}
+      ${field('Policy name', 'policyName', policy?.policyName, 'required maxlength="120"')}
+      ${selectField('Policy type', 'policyType', policyTypes, policy?.policyType)}
+      ${field('Policy number (optional)', 'policyNumber', policy?.policyNumber, 'maxlength="100"')}
+      ${field('Effective from (optional)', 'effectiveStart', policy?.effectiveStart, '', 'date')}
+      ${field('Effective through (optional)', 'effectiveEnd', policy?.effectiveEnd, '', 'date')}
+    </div>
+    <div id="benefit-fields">${policy?.benefits.map(benefitFields).join('') || ''}</div>
+    <div class="section-actions">${btn('Add coverage detail', 'add-benefit', 'small', 'plus')}
+      ${policy ? btn('Delete policy', 'delete-policy', 'small danger', 'trash', 'data-id="' + escape(id) + '"') : ''}</div>`, async (form) => {
+    const data = values(form);
+    const { providerName, policyName, policyType, policyNumber, effectiveStart, effectiveEnd } = data;
+    if (!providerName || !policyName) throw new Error('Enter a provider and a policy name.');
+    if ((effectiveStart && !isDate(effectiveStart)) || (effectiveEnd && !isDate(effectiveEnd))
+      || (effectiveStart && effectiveEnd && effectiveEnd < effectiveStart)) throw new Error('Check the policy’s effective dates.');
+    const benefits = [...form.querySelectorAll('[data-benefit]')].map((row) => {
+      const benefitId = row.dataset.benefit;
+      const prefix = 'benefit.' + benefitId + '.';
+      const entry = Object.fromEntries(Object.entries(data).filter(([key]) => key.startsWith(prefix)).map(([key, value]) => [key.slice(prefix.length), value]));
+      if (entry.verificationStatus === 'source_verified' && !entry.sourceReference) {
+        throw new Error('Add a reference for details marked as checked against a source.');
+      }
+      return { ...entry, id: benefitId, currency: entry.currency.toUpperCase(), updatedAt: stamp() };
+    });
+    if (new Set(benefits.map(({ category }) => category)).size !== benefits.length) throw new Error('Use one coverage detail per category.');
+    const now = stamp();
+    await commit((state) => applyTripChange(state, trip.id, (record) => {
+      const updated = { id, providerName, policyName, policyType, policyNumber, effectiveStart, effectiveEnd, createdAt: policy?.createdAt || now, updatedAt: now, benefits };
+      if (!policy) {
+        record.policies.push(updated);
+        return;
+      }
+      const index = record.policies.findIndex((item) => item.id === id);
+      if (index < 0 || record.policies[index].updatedAt !== policy.updatedAt) throw new Error('This policy changed in another tab. Copy your draft, then reopen the editor.');
+      record.policies[index] = updated;
+    }));
+    return 'Policy saved.';
+  }, { submitLabel: 'Save policy' });
+}
+
+function confirm(title, description, submitLabel, onSubmit, afterSave) {
+  openDialog(title, '<p>' + escape(description) + '</p>', onSubmit, { submitLabel, allowCopy: false, afterSave });
+}
+
+function demoTrip() {
+  const now = stamp();
+  const detail = (category, coverageStatus, limitAmount, sourceReference, terms = {}) => ({
+    id: newId(), category, coverageStatus, limitAmount, currency: 'USD', deductibleAmount: '',
+    conditions: '', exclusions: '', requirements: '', sourceReference, verificationStatus: 'user_entered', updatedAt: now, ...terms,
+  });
+  const policy = (policyName, providerName, policyType, benefits) => ({
+    id: newId(), policyName, providerName, policyType, policyNumber: '', effectiveStart: '',
+    effectiveEnd: '', createdAt: now, updatedAt: now, benefits,
+  });
+  return {
+    id: newId(), name: 'Lisbon getaway', destination: 'Lisbon, Portugal', startDate: '2027-05-10', endDate: '2027-05-17',
+    createdAt: now, updatedAt: now, example: true,
+    policies: [
+      policy('Trip protection plan', 'Example Travel', 'travel', [
+        detail('cancellation', 'covered', '2400', 'Example policy, page 4', { requirements: 'Keep booking confirmations and proof of cancellation.' }),
+        detail('delay', 'covered', '500', 'Example policy, page 7', { conditions: 'Minimum delay of six hours.' }),
+        detail('medical', 'covered', '25000', 'Example policy, page 10', { deductibleAmount: '250' }),
+      ]),
+      policy('Card travel benefits', 'Example Card', 'card', [
+        detail('delay', 'covered', '300', 'Example card guide, page 9', { conditions: 'Trip must be purchased with the card.' }),
+        detail('baggage-loss', 'covered', '1000', 'Example card guide, page 11'),
+        detail('medical', 'excluded', '', 'Example card guide, page 15', { exclusions: 'Emergency medical expenses are excluded.' }),
+      ]),
+    ],
+    checklist: [
+      { id: newId(), text: 'Confirm how the travel delay policies coordinate', done: false },
+      { id: newId(), text: 'Save the policy source references', done: true },
+    ],
+  };
+}
+
+async function actions(event) {
+  const button = event.target.closest('[data-action]');
+  if (!button || (writing && button.dataset.action !== 'cancel-dialog')) return;
+  const trip = currentTrip();
+  const id = button.dataset.id;
+  switch (button.dataset.action) {
+    case 'retry-read': await load(); break;
+    case 'filter-board': {
+      boardFilter = button.dataset.filter;
+      renderTrips();
+      main.querySelector('[aria-pressed="true"]')?.focus();
+      break;
+    }
+    case 'screen-back':
+      if (history.state?.travelShieldScreenIndex > 0) history.back();
+      else {
+        history.replaceState(history.state, '', button.dataset.fallback);
+        render();
+        (main.querySelector('h1') || main).focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+      break;
+    case 'new-trip': tripEditor(); break;
+    case 'edit-trip': if (trip) tripEditor(trip); break;
+    case 'new-policy': if (trip) policyEditor(trip); break;
+    case 'edit-policy': {
+      const policy = trip?.policies.find((item) => item.id === id);
+      if (policy) policyEditor(trip, policy);
+      break;
+    }
+    case 'delete-trip':
+      if (trip) confirm('Delete trip?', 'Delete “' + trip.name + '” and all of its policies, tools, and attachments from this browser?', 'Delete trip', async () => {
+        await commit((state) => ({ ...state, trips: state.trips.filter((record) => record.id !== trip.id) }));
+        return 'Trip deleted.';
+      }, () => { location.hash = '#home'; });
+      break;
+    case 'delete-policy':
+      if (trip) confirm('Delete policy?', 'Delete this policy and its coverage details from the trip?', 'Delete policy', async () => {
+        await commit((state) => applyTripChange(state, trip.id, (record) => {
+          check(!record.tools.claims.some((claim) => claim.policyId === id),
+            'This policy belongs to a claim. Change or remove that claim first.');
+          record.policies = record.policies.filter((policy) => policy.id !== id);
+        }));
+        return 'Policy deleted.';
+      });
+      break;
+    case 'add-benefit': {
+      const benefits = dialog.querySelector('#benefit-fields');
+      const taken = [...benefits.querySelectorAll('select[name$=".category"]')].map((select) => select.value);
+      const available = categories.find(([key]) => !taken.includes(key));
+      if (!available) {
+        dialog.querySelector('#editor-error').textContent = 'All coverage categories are already in use.';
+        break;
+      }
+      benefits.insertAdjacentHTML('beforeend', benefitFields({ category: available[0] }));
+      benefits.lastElementChild.querySelector('select').focus();
+      break;
+    }
+    case 'remove-benefit':
+      button.closest('[data-benefit]').remove();
+      dialog.querySelector('[data-action="add-benefit"]').focus();
+      break;
+    case 'cancel-dialog': if (!writing) closeDialog(); break;
+    case 'example': {
+      boardFilter = 'all';
+      writing = true;
+      button.disabled = true;
+      const example = demoTrip();
+      try {
+        await commit((state) => {
+          if (!state.trips.some((item) => item.example)) state.trips.push(example);
+          return state;
+        });
+        location.hash = '#briefing/' + workspace.trips.find((item) => item.example).id;
+      } finally {
+        writing = false;
+        button.disabled = false;
+      }
+      break;
+    }
+    case 'remove-item': await changeChecklist((record) => {
+      record.checklist = record.checklist.filter((item) => item.id !== id);
+    }); break;
+    case 'export': {
+      button.disabled = true;
+      try {
+        const current = await readWorkspace();
+        const file = new Blob([await serialize(current)], { type: 'application/json' });
+        downloadLocalFile(file, 'Tripdox-' + stamp().slice(0, 10) + '.json');
+        announce('Backup downloaded.');
+      } finally {
+        button.disabled = false;
+      }
+      break;
+    }
+    case 'import': document.querySelector('#import-input').click(); break;
+    case 'delete-all':
+      confirm('Delete all local data?', 'This removes all trips, policies, incident files, claim records, and preferences from this browser. Export a backup first if you want to keep a copy.', 'Delete all data', async () => {
+        await commit(emptyWorkspace);
+        boardFilter = 'all';
+        return 'All personal data was removed from this browser.';
+      });
+      break;
+    default:
+      if (trip) await handleTravelToolAction(button, trip);
+  }
+}
+
+async function changeChecklist(change) {
+  const trip = currentTrip();
+  if (!trip) return;
+  try {
+    await commit((state) => applyTripChange(state, trip.id, change));
+    rerenderAfterAction();
+  } catch (error) {
+    const message = document.querySelector('#checklist-error');
+    if (message) message.textContent = errorText(error);
+    else announce(errorText(error));
+    throw error;
+  }
+}
+
+async function onChange(event) {
+  const control = event.target;
+  if (control.id === 'appearance') {
+    try {
+      await commit((state) => ({ ...state, appearance: control.value }));
+      setTheme();
+      announce('Appearance saved.');
+    } catch (error) {
+      control.value = workspace.appearance;
+      throw error;
+    }
+  } else if (control.id === 'import-input' && control.files[0]) {
+    const file = control.files[0];
+    control.value = '';
+    const backup = await validateImport(file);
+    confirm('Import backup?', 'Restore ' + plural(backup.trips.length, 'trip') + ' from this backup? Existing trips are kept and identical trips are skipped.', 'Import backup', async () => {
+      await commit((state) => mergeBackup(state, backup));
+      return 'Backup imported.';
+    });
+  } else if (control.dataset.item) {
+    const done = control.checked;
+    try {
+      await changeChecklist((record) => {
+        const item = record.checklist.find((entry) => entry.id === control.dataset.item);
+        if (!item) throw new Error('This item was removed in another tab.');
+        item.done = done;
+      });
+    } catch {
+      control.checked = !done;
+    }
+  }
+}
+
+async function load() {
+  try {
+    workspace = await readWorkspace();
+    storageError = undefined;
+  } catch (error) {
+    storageError = error;
+  }
+  render();
+}
+
+document.addEventListener('click', (event) => { actions(event).catch((error) => announce(errorText(error))); });
+main.addEventListener('change', (event) => { onChange(event).catch((error) => announce(errorText(error))); });
+main.addEventListener('submit', (event) => {
+  if (event.target.id !== 'checklist-form') return;
+  event.preventDefault();
+  const form = event.target;
+  const text = values(form).item;
+  if (!text || form.querySelector('button').disabled) return;
+  const button = form.querySelector('button');
+  button.disabled = true;
+  changeChecklist((record) => {
+    record.checklist.push({ id: newId(), text, done: false });
+  }).then(() => document.querySelector('#checklist-form input')?.focus()).catch(() => {
+    button.disabled = false;
+  });
+});
+dialog.addEventListener('cancel', (event) => { if (writing) event.preventDefault(); });
+dialog.addEventListener('close', () => {
+  if (refreshPending) {
+    refreshPending = false;
+    load();
+  }
+});
+const itineraryHash = (hash) => ['', '#home', '#trips'].includes(hash);
+
+document.querySelector('.skip').addEventListener('click', (event) => {
+  event.preventDefault();
+  main.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
+
+main.addEventListener('click', (event) => {
+  const route = event.target.closest('.brief-route');
+  if (route && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    itineraryScroll = window.scrollY;
+  }
+});
+
+// Only entries marked by this document count toward in-app Back.
+let screenIndex = history.state?.travelShieldScreenIndex ?? 0;
+history.replaceState({ ...history.state, travelShieldScreenIndex: screenIndex }, '');
+window.addEventListener('popstate', () => {
+  if (Number.isSafeInteger(history.state?.travelShieldScreenIndex)) screenIndex = history.state.travelShieldScreenIndex;
+});
+window.addEventListener('hashchange', (event) => {
+  const prior = new URL(event.oldURL).hash;
+  if (Number.isSafeInteger(history.state?.travelShieldScreenIndex)) screenIndex = history.state.travelShieldScreenIndex;
+  else {
+    screenIndex += 1;
+    history.replaceState({ ...history.state, travelShieldScreenIndex: screenIndex }, '');
+  }
+  render();
+  if (location.hash.endsWith('/review') && document.querySelector('#review-title')) {
+    document.querySelector('#review-title').focus({ preventScroll: true });
+    document.querySelector('#review').scrollIntoView({ block: 'start' });
+
+  } else if (main.dataset.view === 'phone-briefing') {
+    document.querySelector('#phone-brief-title').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else if (itineraryHash(location.hash) && prior.startsWith('#briefing/')) {
+    const route = [...main.querySelectorAll('.brief-route')].find((item) => item.dataset.id === prior.split('/')[1]);
+    (route || main).focus({ preventScroll: true });
+    requestAnimationFrame(() => window.scrollTo(0, itineraryScroll));
+  } else {
+    (main.querySelector('h1') || main).focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+});
+systemTheme.addEventListener('change', setTheme);
+refreshChannel?.addEventListener('message', () => {
+  if (dialog.open) refreshPending = true;
+  else load();
+});
+load();
+  </script>
+</body>
+</html>

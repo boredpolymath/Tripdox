@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A private, offline workspace for your trip protection.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" sizes="32x32" href="./assets/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Tripdox</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="Tripdox home"><img src="./assets/icon-192.png" width="40" height="40" alt=""><img class="wordmark" src="./assets/tripdox-wordmark.png" alt="Tripdox"></a>
+      <nav aria-label="Main navigation">
+        <a href="#settings" data-nav="settings"><span class="nav-mark" aria-hidden="true"></span>Settings</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="shell" aria-busy="true"><p class="loading">Opening your workspace…</p></main>
+  <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" class="notice" role="status"></div>
+</body>
+</html>

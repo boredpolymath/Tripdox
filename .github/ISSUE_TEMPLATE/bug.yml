@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a problem with Tripdox
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional trip details. Keep real policies, claims, receipts, and backups private.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps to reproduce, expected behavior, and actual behavior
+    validations:
+      required: true
