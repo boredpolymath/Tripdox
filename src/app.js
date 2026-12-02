@@ -59,7 +59,7 @@ function screenNavigation(view, trip, detail) {
       : briefing;
   return `<nav class="screen-actions" aria-label="Screen navigation">
     ${btn('Back', 'screen-back', '', '', 'data-fallback="' + escape(fallback) + '"')}
-    ${view === 'briefing' || context ? '<a class="button" href="' + escape(view === 'briefing' ? '#home' : briefing) + '">Home</a>' : ''}
+    <a class="button" href="#home">Home</a>
   </nav>`;
 }
 const emptyActions = (actions) => '<div class="section-actions empty-actions">' + actions + '</div>';
@@ -253,28 +253,42 @@ function comparison(trip) {
       return { policyName: policy.policyName, benefit, mismatchedDates };
     });
     const sources = policies.filter(({ benefit, mismatchedDates }) => benefit?.coverageStatus === 'covered' && !mismatchedDates).length;
-    const finding = sources === 0 ? tag('Potential gap', 'gap') : sources > 1 ? tag('Overlap', 'overlap') : tag('One source', 'unknown');
-    return { label, policies, finding };
+    const review = sources === 0 ? 'gap' : sources > 1 ? 'overlap' : 'single';
+    const finding = review === 'gap' ? tag('Potential gap', 'gap') : review === 'overlap' ? tag('Overlap', 'overlap') : '';
+    return { label, policies, review, finding };
   });
   const policyTerms = ({ benefit, mismatchedDates }) => {
     const status = benefit?.coverageStatus || 'unknown';
     const limit = benefit ? coverageMoney(benefit, 'limitAmount') : '';
-    return tag(optionLabel(statuses, status), status)
-      + (limit ? '<div>' + escape(limit) + '</div>' : '')
-      + (benefit?.verificationStatus === 'user_entered' ? '<div class="meta subtle">Unverified</div>' : '')
-      + (mismatchedDates ? '<div class="meta subtle">Check policy dates</div>' : '');
+    const notes = [benefit?.verificationStatus === 'user_entered' && 'Unverified',
+      mismatchedDates && 'Check policy dates'].filter(Boolean).join(' · ');
+    if (status === 'unknown' && !limit && !notes) {
+      return '<span class="subtle" aria-hidden="true">–</span><span class="visually-hidden">Unknown</span>';
+    }
+    return '<span class="comparison-status comparison-' + status + '">' + escape(optionLabel(statuses, status)) + '</span>'
+      + (limit ? '<strong class="comparison-limit">' + escape(limit) + '</strong>' : '')
+      + (notes ? '<small class="comparison-notes">' + escape(notes) + '</small>' : '');
   };
+  const filters = [['all', 'All'], ['gap', 'Potential gaps'], ['overlap', 'Overlaps']];
   return `<div class="stack">
+    <div class="comparison-filters" role="group" aria-label="Filter coverage categories">
+      ${filters.map(([key, label]) => {
+        const count = key === 'all' ? rows.length : rows.filter(({ review }) => review === key).length;
+        return btn(label + ' (' + count + ')', 'filter-comparison', 'small', '',
+          'data-filter="' + key + '" aria-pressed="' + (key === 'all') + '"');
+      }).join('')}
+    </div>
+    <p class="meta subtle" id="comparison-results" role="status" hidden>No categories match this filter.</p>
     <div class="table-wrap desktop-comparison" tabindex="0" role="region" aria-label="Coverage comparison table"><table>
       <thead><tr><th scope="col">Coverage category</th>${trip.policies.map((policy) => '<th scope="col">' + escape(policy.policyName) + '</th>').join('')}<th scope="col">Review</th></tr></thead>
-      <tbody>${rows.map(({ label, policies, finding }) =>
-        '<tr><th scope="row">' + escape(label) + '</th>'
+      <tbody>${rows.map(({ label, policies, review, finding }) =>
+        '<tr data-coverage-review="' + review + '"><th scope="row">' + escape(label) + '</th>'
         + policies.map((policy) => '<td>' + policyTerms(policy) + '</td>').join('')
-        + '<td>' + finding + '</td></tr>').join('')}</tbody>
+        + '<td>' + (finding || '<span class="visually-hidden">One source</span>') + '</td></tr>').join('')}</tbody>
     </table></div>
-    <div class="phone-comparison">${rows.map(({ label, policies, finding }) => `
-      <details class="coverage-fold">
-        <summary><strong>${escape(label)}</strong>${finding}${icon('chevron')}</summary>
+    <div class="phone-comparison">${rows.map(({ label, policies, review, finding }) => `
+      <details class="coverage-fold" data-coverage-review="${review}">
+        <summary><strong>${escape(label)}</strong>${finding ? '<span class="comparison-finding">' + finding + '</span>' : '<span class="visually-hidden">One source</span>'}${icon('chevron')}</summary>
         <dl>${policies.map((policy) => '<div><dt>' + escape(policy.policyName) + '</dt><dd>' + policyTerms(policy) + '</dd></div>').join('')}</dl>
       </details>`).join('')}</div>
   </div>`;
@@ -304,7 +318,7 @@ function renderCoverage(trip) {
     <div class="section-actions coverage-page-links coverage-jump">
       <a class="button small coverage-review-link" href="#coverage/${id}/review">Jump to checklist</a>
     </div>
-    ${trip.policies.length ? '<p class="subtle coverage-guidance">Unknown means details are missing or unconfirmed. Overlapping limits are shown separately. Check how the policies coordinate benefits.</p>' : ''}
+    ${trip.policies.length ? '<p class="meta subtle coverage-guidance">A dash means coverage is unknown. Limits are shown per policy.</p>' : ''}
     <div class="section coverage-layout">
       <section class="stack coverage-comparison" aria-labelledby="comparison-title">
         <h2 id="comparison-title">Policy comparison</h2>
@@ -634,6 +648,21 @@ async function actions(event) {
   const trip = currentTrip();
   const id = button.dataset.id;
   switch (button.dataset.action) {
+    case 'filter-comparison': {
+      const filter = button.dataset.filter;
+      for (const control of button.parentElement.querySelectorAll('button')) {
+        control.setAttribute('aria-pressed', String(control === button));
+      }
+      let hasMatches = false;
+      for (const row of main.querySelectorAll('[data-coverage-review]')) {
+        row.hidden = filter !== 'all' && row.dataset.coverageReview !== filter;
+        if (!row.hidden) hasMatches = true;
+      }
+      main.querySelector('#comparison-results').hidden = hasMatches;
+      const table = main.querySelector('.desktop-comparison');
+      table.hidden = !hasMatches;
+      break;
+    }
     case 'retry-read': await load(); break;
     case 'filter-board': {
       boardFilter = button.dataset.filter;

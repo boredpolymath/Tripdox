@@ -16,6 +16,12 @@ Tripdox keeps the details you might need when a trip goes sideways in one offlin
 
 Confirm coverage and claim requirements with your providers. Tripdox organizes the information you enter.
 
+## Find your way around
+
+Open a trip briefing to reach its policies, coverage checklist, planner, and disruption tools. **Home** returns to the trip list from any screen that shows it. **Back** returns to the previous screen.
+
+**Policy comparison** lists all coverage categories by default. Use **Potential gaps** or **Overlaps** to narrow the list. The filter counts show how many categories match, a dash means coverage is unknown, and limits are shown per policy. On a phone, tap a category to see its policy details.
+
 ## Your data and backups
 
 Trips and attachments are stored in your browser profile. Use **Settings → Export backup** before changing the file’s location, switching browsers, or clearing browser data. Use **Import backup** to restore your workspace. Backups and claim ZIPs can contain personal information, so keep them somewhere private.
