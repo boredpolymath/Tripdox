@@ -345,7 +345,7 @@ function renderSettings() {
         <p>Your trips and insurance details stay in this browser. Clearing browser data or switching devices can remove access to them. Keep a backup somewhere private.</p>
         <p id="storage-estimate" class="meta">Checking device storage…</p>
         <div class="actions">${btn('Export backup', 'export', 'primary')}${btn('Import backup', 'import')}${navigator.storage?.persist ? btn('Request persistent storage', 'persist') : ''}</div>
-        <input type="file" accept=".json,application/json" id="import-input" hidden>
+        <input type="file" accept=".json,.zip,application/json,application/zip" id="import-input" hidden>
       </section>
       <section class="card settings-card"><h2>Delete data</h2><p>Remove all trips, policies, incident files, claim records, and preferences from this browser.</p>
         ${btn('Delete all data', 'delete-all', 'danger')}</section>
@@ -744,8 +744,11 @@ async function actions(event) {
       button.disabled = true;
       try {
         const current = await readWorkspace();
-        const file = new Blob([await serialize(current)], { type: 'application/json' });
-        downloadLocalFile(file, 'Tripdox-' + stamp().slice(0, 10) + '.json');
+        const payload = await serialize(current);
+        const hasAttachments = !allEvidence(current).next().done;
+        const file = hasAttachments ? makeZip([{ name: workspaceBackupEntry, data: payload }])
+          : new Blob([payload], { type: 'application/json' });
+        downloadLocalFile(file, 'Tripdox-' + stamp().slice(0, 10) + (hasAttachments ? '.zip' : '.json'));
         announce('Backup downloaded.');
       } finally {
         button.disabled = false;

@@ -177,6 +177,44 @@ const zipCrcTable = Uint32Array.from({ length: 256 }, (_, index) => {
   return crc >>> 0;
 });
 
+function zipCrc(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) crc = (crc >>> 8) ^ zipCrcTable[(crc ^ byte) & 255];
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+const workspaceBackupEntry = 'Tripdox-backup.json';
+
+async function readBackupPayload(file) {
+  const signature = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+  if (signature.join(',') !== '80,75,3,4') return file.text();
+
+  // Tripdox writes one stored JSON entry. Read it without extracting any paths.
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const view = new DataView(bytes.buffer);
+  const name = new TextEncoder().encode(workspaceBackupEntry);
+  const payloadStart = 30 + name.length;
+  const centralSize = 46 + name.length;
+  const end = bytes.length - 22;
+  const directory = end - centralSize;
+  check(directory >= payloadStart, 'This ZIP backup is incomplete.');
+  const size = directory - payloadStart;
+  check(view.getUint16(6, true) === 0x0800 && view.getUint16(8, true) === 0
+    && view.getUint16(26, true) === name.length && view.getUint16(28, true) === 0
+    && view.getUint32(18, true) === size && view.getUint32(22, true) === size
+    && name.every((byte, index) => bytes[30 + index] === byte && bytes[directory + 46 + index] === byte)
+    && view.getUint32(directory, true) === 0x02014b50
+    && bytes.subarray(4, 30).every((byte, index) => byte === bytes[directory + 6 + index])
+    && view.getUint16(directory + 32, true) === 0 && view.getUint32(directory + 42, true) === 0
+    && view.getUint32(end, true) === 0x06054b50 && view.getUint32(end + 4, true) === 0
+    && view.getUint16(end + 8, true) === 1 && view.getUint16(end + 10, true) === 1
+    && view.getUint32(end + 12, true) === centralSize && view.getUint32(end + 16, true) === directory
+    && view.getUint16(end + 20, true) === 0, 'Choose a ZIP backup exported by Tripdox.');
+  const payload = bytes.subarray(payloadStart, directory);
+  check(zipCrc(payload) === view.getUint32(14, true), 'This ZIP backup failed its integrity check.');
+  return new TextDecoder().decode(payload);
+}
+
 function makeZip(entries) {
   const encoder = new TextEncoder();
   const bodies = [];
@@ -190,9 +228,7 @@ function makeZip(entries) {
   for (const entry of entries) {
     const name = encoder.encode(entry.name);
     const bytes = typeof entry.data === 'string' ? encoder.encode(entry.data) : entry.data;
-    let crc = 0xffffffff;
-    for (const byte of bytes) crc = (crc >>> 8) ^ zipCrcTable[(crc ^ byte) & 255];
-    crc = (crc ^ 0xffffffff) >>> 0;
+    const crc = zipCrc(bytes);
 
     const local = new Uint8Array(30);
     const localView = new DataView(local.buffer);

@@ -2,11 +2,12 @@ from base64 import b64encode
 from pathlib import Path
 import re
 
-source = Path('src')
-output = Path('Tripdox.html')
+root = Path(__file__).resolve().parent
+source = root / 'src'
+output = root / 'Tripdox.html'
 
 def read(name):
-    return (source / name).read_text()
+    return (source / name).read_text(encoding='utf-8')
 
 def image(name):
     data = b64encode((source / 'assets' / name).read_bytes()).decode()
@@ -48,4 +49,6 @@ app = app.replace("const refreshChannel = 'BroadcastChannel' in window ? new Bro
 })();""")
 js = "'use strict';\n\n" + store + "\n" + read('travel-data.js') + "\n" + read('travel-tools.js') + "\nconst artwork = '" + image('board-map.png') + "';\n\n" + app
 assert '</script' not in js.lower()
-output.write_text(html.replace('</body>', '  <script>\n' + js + '  </script>\n</body>'))
+license_notice = '<!--\n' + (root / 'LICENSE').read_text(encoding='utf-8') + '-->\n'
+html = html.replace('<!doctype html>\n', '<!doctype html>\n' + license_notice, 1)
+output.write_text(html.replace('</body>', '  <script>\n' + js + '  </script>\n</body>'), encoding='utf-8')

@@ -26,7 +26,9 @@ Open a trip briefing to reach its policies, coverage checklist, planner, and dis
 
 Trips and attachments are stored in your browser profile. Use **Settings → Export backup** before changing the file’s location, switching browsers, or clearing browser data. Use **Import backup** to restore your workspace. Backups and claim ZIPs can contain personal information, so keep them somewhere private.
 
-If you used the earlier **TravelShield.html** build, export a backup there and import it into Tripdox. Tripdox supports version 1 and version 2 workspace backups.
+**Export backup** saves a JSON file for a workspace without attachments and a ZIP file when it includes receipts or other evidence. **Import backup** accepts both formats, including older version 1 and version 2 JSON backups.
+
+If you used the earlier **TravelShield.html** build, export a backup there and import it into Tripdox.
 
 ## Build from source
 

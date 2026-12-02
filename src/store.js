@@ -137,12 +137,13 @@ export async function serialize(workspace) {
 }
 
 export async function validateImport(file) {
-  check(file.size <= maxBackupBytes, 'This backup is larger than the supported import size.');
+  check(file.size <= maxBackupBytes + 256, 'This backup is larger than the supported import size.');
+  const payload = await readBackupPayload(file);
   let backup;
   try {
-    backup = JSON.parse(await file.text());
+    backup = JSON.parse(payload);
   } catch {
-    throw new Error('This file could not be read as JSON. Choose a Tripdox or TravelShield backup.');
+    throw new Error('This file could not be read. Choose a Tripdox ZIP or a Tripdox or TravelShield JSON backup.');
   }
   check(isObject(backup) && [1, schemaVersion].includes(backup.schemaVersion), 'This backup version is unsupported.');
   check(keySet(backup, ['schemaVersion', 'exportedAt', 'trips', 'appearance']) && isTimestamp(backup.exportedAt)
