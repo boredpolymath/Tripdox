@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+from urllib.parse import urljoin
 
 from build import app_html
 
@@ -18,6 +19,12 @@ for name in ('icon-180.png', 'icon-192.png', 'icon-512.png'):
 shutil.copyfile(root / 'docs/app/install.js', app / 'install.js')
 
 manifest = json.loads((source / 'manifest.webmanifest').read_text(encoding='utf-8'))
+app_url = 'https://boredpolymath.github.io/Tripdox/app/'
+origin = 'https://boredpolymath.github.io/'
+manifest_url = urljoin(app_url, 'manifest.webmanifest')
+if (manifest.get('id') != '/Tripdox/app/' or urljoin(origin, manifest['id']) != app_url
+        or any(urljoin(manifest_url, manifest.get(key, '')) != app_url for key in ('start_url', 'scope'))):
+    raise SystemExit('Tripdox must keep its own install ID, start URL, and scope under /Tripdox/app/.')
 manifest['icons'][1]['purpose'] = 'any'
 (app / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
 

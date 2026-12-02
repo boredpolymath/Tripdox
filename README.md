@@ -6,7 +6,7 @@ Tripdox keeps the details you might need when a trip goes sideways in one offlin
 
 ## Open Tripdox
 
-Open the [Tripdox](https://boredpolymath.github.io/Tripdox/). In Chrome, choose **Install** when offered. In Safari on iPhone or iPad, use **Share → Add to Home Screen**. Open the web app online once so it can prepare for offline use.
+Open [Tripdox](https://boredpolymath.github.io/Tripdox/app/). In Chrome, choose **Install** when offered. In Safari on iPhone or iPad, use **Share → Add to Home Screen**. Open the web app online once so it can prepare for offline use.
 
 Choose **New trip** or explore the fictional Lisbon example.
 
@@ -31,6 +31,8 @@ Trips and attachments are stored in your browser profile. Use **Settings → Exp
 **Export backup** saves a JSON file for a workspace without attachments and a ZIP file when it includes receipts or other evidence. **Import backup** accepts both formats, including older version 1 and version 2 JSON backups.
 
 If you used an earlier local HTML build, export a backup there and import it into the web app.
+
+If Chrome still opens a different app from an old shortcut, open Tripdox from the link above and export a backup first. Remove only the obsolete shortcut and keep browser site data. Then install Tripdox from its own app page.
 
 ## Build from source
 
