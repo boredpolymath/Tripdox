@@ -6,9 +6,9 @@ Tripdox keeps the details you might need when a trip goes sideways in one offlin
 
 ## Open Tripdox
 
-Open the [Tripdox web app](https://boredpolymath.github.io/Tripdox/app/). In Chrome, choose **Install** when offered. In Safari on iPhone or iPad, use **Share → Add to Home Screen**. Open the web app online once so it can prepare for offline use.
+Open the [Tripdox](https://boredpolymath.github.io/Tripdox/). In Chrome, choose **Install** when offered. In Safari on iPhone or iPad, use **Share → Add to Home Screen**. Open the web app online once so it can prepare for offline use.
 
-The [Tripdox homepage](https://boredpolymath.github.io/Tripdox/) also offers a standalone HTML download that opens directly in Chrome. Choose **New trip** or explore the fictional Lisbon example in either version.
+Choose **New trip** or explore the fictional Lisbon example.
 
 | Stage | What you can do |
 | --- | --- |
@@ -30,10 +30,8 @@ Trips and attachments are stored in your browser profile. Use **Settings → Exp
 
 **Export backup** saves a JSON file for a workspace without attachments and a ZIP file when it includes receipts or other evidence. **Import backup** accepts both formats, including older version 1 and version 2 JSON backups.
 
-To move trips between the standalone file and the web app, export a backup from the original workspace and import it into the other one. The same steps work for the earlier **TravelShield.html** build.
+If you used an earlier local HTML build, export a backup there and import it into the web app.
 
 ## Build from source
 
-Run `python3 build.py` from the repository root to regenerate the standalone `Tripdox.html` from `src/`. The build uses Python’s standard library.
-
-Run `python3 build_pages.py` after rebuilding to stage the download page and installable app in `_site/`.
+Run `python3 build_pages.py` from the repository root to stage the installable app in `_site/`. The build uses Python’s standard library.

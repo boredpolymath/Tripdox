@@ -1,4 +1,4 @@
-name: Verify standalone build
+name: Verify Pages build
 
 on: [push, pull_request]
 
@@ -17,5 +17,11 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.cjs
-      - run: python3 build.py
-      - run: git diff --exit-code -- Tripdox.html
+      - run: python3 build_pages.py
+      - run: |
+          test -f _site/app/index.html
+          test -f _site/app/manifest.webmanifest
+          test -f _site/app/sw.js
+          test ! -e _site/Tripdox.html
+          node --check _site/app/install.js
+          node --check _site/app/sw.js

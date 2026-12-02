@@ -4,7 +4,6 @@ import re
 
 root = Path(__file__).resolve().parent
 source = root / 'src'
-output = root / 'Tripdox.html'
 
 def read(name):
     return (source / name).read_text(encoding='utf-8')
@@ -51,4 +50,4 @@ js = "'use strict';\n\n" + store + "\n" + read('travel-data.js') + "\n" + read('
 assert '</script' not in js.lower()
 license_notice = '<!--\n' + (root / 'LICENSE').read_text(encoding='utf-8') + '-->\n'
 html = html.replace('<!doctype html>\n', '<!doctype html>\n' + license_notice, 1)
-output.write_text(html.replace('</body>', '  <script>\n' + js + '  </script>\n</body>'), encoding='utf-8')
+app_html = html.replace('</body>', '  <script>\n' + js + '  </script>\n</body>')
