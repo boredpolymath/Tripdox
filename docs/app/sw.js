@@ -6,7 +6,7 @@ const assets = new Set(['./manifest.webmanifest', './install.js', './assets/icon
   './assets/icon-192.png', './assets/icon-512.png'].map((path) => new URL(path, scope).href));
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll([shell, ...assets])));
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll([shell, ...assets].map(file => new Request(file, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (event) => {

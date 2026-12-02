@@ -728,3 +728,8 @@ dialog #editor-form { padding: 17px; }
 
 section[aria-labelledby="policies-title"] .section-actions { flex-wrap: nowrap; }
 section[aria-labelledby="policies-title"] .section-actions .button { min-width: 0; }
+
+/* Stop vertical boundary effects while keeping normal scrolling available. */
+@media screen and (max-width: 900px), screen and (display-mode: standalone) {
+  html, body, dialog { overscroll-behavior-y: none; }
+}
