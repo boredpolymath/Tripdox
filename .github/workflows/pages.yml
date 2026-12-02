@@ -1,4 +1,4 @@
-name: Publish download page
+name: Publish Tripdox on Pages
 
 on:
   push:
@@ -22,9 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - run: |
-          mkdir -p _site
-          cp docs/index.html Tripdox.html _site/
+      - run: python3 build_pages.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
