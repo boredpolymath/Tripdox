@@ -6,7 +6,7 @@ Tripdox keeps the details you might need when a trip goes sideways in one offlin
 
 ## Open Tripdox
 
-[Download Tripdox.html](https://raw.githubusercontent.com/boredpolymath/Tripdox/main/Tripdox.html) and open the saved file in Chrome. No account or local server is required. Choose **New trip** to start your own briefing or **Open the Lisbon example** to explore with fictional data.
+Get the file from the [Tripdox download page](https://boredpolymath.github.io/Tripdox/) and open it in Chrome. No account or local server is required. Choose **New trip** to start your own briefing or **Open the Lisbon example** to explore with fictional data.
 
 | Stage | What you can do |
 | --- | --- |
