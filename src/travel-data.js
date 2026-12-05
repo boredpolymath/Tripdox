@@ -80,6 +80,7 @@ function validateTripTools(trip, claimId) {
     required(item.title, 120) && hasOption(incidentTypes, item.kind) && localMoment(item.when)
       && hasOption(incidentStatuses, item.status) && isText(item.notes)
       && ['events', 'expenses', 'evidence'].every((key) => Array.isArray(item[key])));
+  const incidentReferences = new Map();
   for (const incident of tools.incidents) {
     records(incident.events, 'A timeline event', ['when', 'text'], (item) =>
       localMoment(item.when) && required(item.text, 2000));
@@ -89,13 +90,18 @@ function validateTripTools(trip, claimId) {
       required(item.name, 180) && Object.hasOwn(evidenceTypes, item.type) && Number.isSafeInteger(item.size)
       && item.size > 0 && item.size <= evidenceLimit && typeof item.hash === 'string' && /^[a-f0-9]{64}$/.test(item.hash)
       && isTimestamp(item.addedAt) && item.data instanceof Blob && item.data.size === item.size && item.data.type === item.type);
+    incidentReferences.set(incident.id, {
+      expenses: new Set(incident.expenses.map(({ id }) => id)),
+      evidence: new Set(incident.evidence.map(({ id }) => id)),
+    });
   }
-  const uniqueReferences = (selected, records) => Array.isArray(selected)
+  const policyIds = new Set(trip.policies.map(({ id }) => id));
+  const uniqueReferences = (selected, ids) => Array.isArray(selected)
     && new Set(selected).size === selected.length
-    && selected.every((id) => records.some((item) => item.id === id));
+    && selected.every((id) => ids.has(id));
   records(tools.claims, 'A claim', ['title', 'incidentId', 'policyId', 'status', 'date', 'claimed', 'reimbursed', 'currency', 'notes', 'expenseIds', 'evidenceIds', 'requirements'], (item) => {
-    const incident = tools.incidents.find((record) => record.id === item.incidentId);
-    return required(item.title, 120) && incident && trip.policies.some((policy) => policy.id === item.policyId)
+    const incident = incidentReferences.get(item.incidentId);
+    return required(item.title, 120) && incident && policyIds.has(item.policyId)
       && hasOption(claimStatuses, item.status) && optionalDate(item.date) && amount(item.claimed) && amount(item.reimbursed)
       && currencyCode(item.currency) && isText(item.notes) && Array.isArray(item.requirements)
       && uniqueReferences(item.expenseIds, incident.expenses) && uniqueReferences(item.evidenceIds, incident.evidence);
