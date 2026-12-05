@@ -2,7 +2,7 @@ const scope = self.registration.scope;
 const cachePrefix = 'tripdox:' + scope + ':';
 const cacheName = cachePrefix + '__BUILD_ID__';
 const shell = new URL('./index.html', scope).href;
-const assets = new Set(['./manifest.webmanifest', './install.js', './assets/icon-180.png',
+const assets = new Set(['./manifest.webmanifest', './install.js', './analytics.js', './analytics.css', './assets/icon-180.png',
   './assets/icon-192.png', './assets/icon-512.png'].map((path) => new URL(path, scope).href));
 
 self.addEventListener('install', (event) => {
