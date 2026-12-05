@@ -1,6 +1,8 @@
 name: Verify Pages build
 
-on: [push, pull_request]
+on:
+  pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -25,3 +27,7 @@ jobs:
           test ! -e _site/Tripdox.html
           node --check _site/app/install.js
           node --check _site/app/sw.js
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
